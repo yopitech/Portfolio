@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitomai Manahau - Portfolio BTS SIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="script/script.js" defer></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav id="navbar">
+      <a class="nav-logo" href="#accueil">MP</a>
+      <ul class="nav-links">
+        <li><a href="#apropos">A propos</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#competences">Competences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <ul>
+        <li><a href="#apropos" class="mobile-link">A propos</a></li>
+        <li><a href="#competences" class="mobile-link">Competences</a></li>
+        <li><a href="#projets" class="mobile-link">Projets</a></li>
+        <li><a href="#parcours" class="mobile-link">Parcours</a></li>
+        <li><a href="#contact" class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="accueil" class="hero">
+    <div class="hero-inner reveal">
+      <div class="hero-photo">
+        <img src="img/photo.jpg" alt="Photo de Manahau Pitomai" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="avatar-fallback">MP</div>
+      </div>
+      <div class="hero-text">
+        <p class="hero-label">Portfolio - BTS SIO SLAM</p>
+        <h1>Pitomai<br><em>Manahau</em></h1>
+        <p class="hero-desc">Etudiant en 2eme annee de BTS SIO option SLAM au Lycee Diademe, Pirae. Passionne par le developpement web et logiciel.</p>
+        <div class="hero-cta">
+          <a href="#projets" class="btn-primary">Voir mes projets</a>
+          <a href="#contact" class="btn-ghost">Me contacter</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Defiler</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- A PROPOS -->
+  <section id="apropos" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-num">01</span>
+        <h2>A propos</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Je suis etudiant en 2eme annee de BTS SIO (Systemes Informatiques aux Organisations), specialite SLAM (Solutions Logicielles et Applications Metiers). Ma formation m'a permis d'acquerir des competences solides en developpement web, en gestion de bases de donnees et en administration systemes et reseaux.
+          </p>
+          <p>
+            Je cherche a progresser continuellement dans le domaine de l'informatique. Mon experience en stage m'a confirme ma vocation pour le secteur IT.
+          </p>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-card">
+            <span class="stat-num">2</span>
+            <span class="stat-label">Ans de formation</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">3</span>
+            <span class="stat-label">Projets realises</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">12</span>
+            <span class="stat-label">Semaines de stage</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">10+</span>
+            <span class="stat-label">Technologies</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- PARCOURS -->
+  <section id="parcours" class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-num">04</span>
+        <h2>Parcours</h2>
+      </div>
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Jan. - Mars 2024</div>
+          <div class="tl-body">
+            <h4>Developpeur Web - Stage</h4>
+            <p class="tl-org">AgenceDev Paris - Paris (75)</p>
+            <p>Developpement de fonctionnalites pour des sites clients, integration de maquettes en HTML/CSS/JS, maintenance PHP et travail en equipe avec Git.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Juin - Aout 2023</div>
+          <div class="tl-body">
+            <h4>Technicien Support - Stage</h4>
+            <p class="tl-org">InfoCorp Solutions - Versailles (78)</p>
+            <p>Support utilisateurs N1/N2, installation de postes, gestion du parc informatique sous Active Directory et suivi de tickets GLPI.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2023 - 2026</div>
+          <div class="tl-body">
+            <h4>BTS SIO - Option SLAM</h4>
+            <p class="tl-org">Lycee Diademe - Pirae</p>
+            <p>Developpement d'applications, administration systemes et reseaux, cybersecurite et gestion de projets.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Juin 2023</div>
+          <div class="tl-body">
+            <h4>Baccalaureat General - Mention Bien</h4>
+            <p class="tl-org">Lycee Victor Hugo - Paris (75)</p>
+            <p>Specialites Mathematiques et NSI (Numerique et Sciences Informatiques).</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETENCES -->
+  <section id="competences" class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-num">02</span>
+        <h2>Competences</h2>
+      </div>
+
+      <div class="skills-categories">
+
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Langages</div>
+          <div class="skill-cards">
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">🌐</span>
+                <span class="skill-card-name">HTML/CSS</span>
+                <span class="skill-card-pct">90%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">⚡</span>
+                <span class="skill-card-name">JavaScript</span>
+                <span class="skill-card-pct">65%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">🐘</span>
+                <span class="skill-card-name">PHP</span>
+                <span class="skill-card-pct">75%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">🐍</span>
+                <span class="skill-card-name">Python</span>
+                <span class="skill-card-pct">60%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="60"></div></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">☕</span>
+                <span class="skill-card-name">Java</span>
+                <span class="skill-card-pct">70%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">🗄️</span>
+                <span class="skill-card-name">SQL</span>
+                <span class="skill-card-pct">80%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Bases de donnees</div>
+          <div class="skill-cards">
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">🐬</span>
+                <span class="skill-card-name">MySQL</span>
+                <span class="skill-card-pct">85%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">🐬</span>
+                <span class="skill-card-name">SQLite</span>
+                <span class="skill-card-pct">55%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="55"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Frameworks &amp; Librairies</div>
+          <div class="skill-cards">
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">⚛️</span>
+                <span class="skill-card-name">SpringBoot</span>
+                <span class="skill-card-pct">70%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">🅱️</span>
+                <span class="skill-card-name">JavaFx</span>
+                <span class="skill-card-pct">70%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Outils</div>
+          <div class="skill-cards">
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">🐧</span>
+                <span class="skill-card-name">Linux</span>
+                <span class="skill-card-pct">70%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">🐙</span>
+                <span class="skill-card-name">Git</span>
+                <span class="skill-card-pct">78%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">💻</span>
+                <span class="skill-card-name">VS Code</span>
+                <span class="skill-card-pct">85%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-header">
+                <span class="skill-card-icon">🔄</span>
+                <span class="skill-card-name">Agile / Scrum</span>
+                <span class="skill-card-pct">70%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projets" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-num">03</span>
+        <h2>Projets</h2>
+      </div>
+
+      <p class="section-intro reveal">Projets personnels et missions de stage realises au cours de ma formation.</p>
+
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <div class="project-tag">Personnel</div>
+          <span class="project-icon">&#128722;</span>
+          <h4>Projet personnel 1</h4>
+          <p class="project-type">A completer</p>
+          <p>Decris ici ton premier projet personnel.</p>
+          <div class="tags">
+            <span class="tag">Technologie</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-tag">Personnel</div>
+          <span class="project-icon">&#128161;</span>
+          <h4>Projet personnel 2</h4>
+          <p class="project-type">A completer</p>
+          <p>Decris ici ton deuxieme projet personnel.</p>
+          <div class="tags">
+            <span class="tag">Technologie</span>
+          </div>
+        </div>
+
+        <div class="project-card project-card--stage reveal">
+          <div class="project-tag project-tag--stage">Stage</div>
+          <span class="project-icon">&#127760;</span>
+          <h4>Projet de stage</h4>
+          <p class="project-type">A completer</p>
+          <p>Decris ici ton projet realise en stage.</p>
+          <div class="tags">
+            <span class="tag">Technologie</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-num">05</span>
+        <h2>Contact</h2>
+      </div>
+      <p class="section-intro reveal">N'hesitez pas a me contacter pour toute opportunite de stage ou d'emploi.</p>
+      <div class="contact-grid reveal">
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <span class="contact-value"><a href="mailto:manahau.pitomai01@gmail.com">manahau.pitomai01@gmail.com</a></span>
+        </div>
+<!--
+        <div class="contact-row">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value"><a href="#">linkedin.com/in/manahau-pitomai</a></span>
+        </div>
+-->
+        <div class="contact-row">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value"><a href="https://github.com/yopitech/">github.com/yopitech</a></span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Localisation</span>
+          <span class="contact-value">Faa'a, Polynesie francaise</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&#169; 2026 Pitomai Manahau - BTS SIO 2eme annee</p>
+  </footer>
+
+</body>
+</html>
