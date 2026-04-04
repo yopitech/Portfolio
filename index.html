@@ -20,6 +20,7 @@
         <li><a href="#apropos">A propos</a></li>
         <li><a href="#parcours">Parcours</a></li>
         <li><a href="#competences">Competences</a></li>
+        <li><a href="#veille">Veille</a></li>
         <li><a href="#projets">Projets</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -31,9 +32,10 @@
     <div class="mobile-menu" id="mobile-menu">
       <ul>
         <li><a href="#apropos" class="mobile-link">A propos</a></li>
-        <li><a href="#competences" class="mobile-link">Competences</a></li>
-        <li><a href="#projets" class="mobile-link">Projets</a></li>
         <li><a href="#parcours" class="mobile-link">Parcours</a></li>
+        <li><a href="#competences" class="mobile-link">Competences</a></li>
+        <li><a href="#veille" class="mobile-link">Veille</a></li>
+        <li><a href="#projets" class="mobile-link">Projets</a></li>
         <li><a href="#contact" class="mobile-link">Contact</a></li>
       </ul>
     </div>
@@ -99,12 +101,12 @@
       </div>
     </div>
   </section>
-  
+
   <!-- PARCOURS -->
   <section id="parcours" class="section section-alt">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-num">04</span>
+        <span class="section-num">02</span>
         <h2>Parcours</h2>
       </div>
       <div class="timeline">
@@ -154,10 +156,10 @@
   </section>
 
   <!-- COMPETENCES -->
-  <section id="competences" class="section section-alt">
+  <section id="competences" class="section">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-num">02</span>
+        <span class="section-num">03</span>
         <h2>Competences</h2>
       </div>
 
@@ -261,7 +263,6 @@
           </div>
         </div>
 
-
         <div class="skill-group reveal">
           <div class="skill-group-title">Outils</div>
           <div class="skill-cards">
@@ -299,6 +300,115 @@
             </div>
           </div>
         </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- VEILLE INFORMATIQUE -->
+  <section id="veille" class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-num">04</span>
+        <h2>Veille informatique</h2>
+      </div>
+
+      <p class="section-intro reveal">
+        Suivi regulier des actualites du secteur IT : securite, developpement, nouvelles technologies et bonnes pratiques.
+      </p>
+
+      <div class="veille-grid">
+
+        <div class="veille-card reveal">
+          <div class="veille-card-meta">
+            <span class="veille-category">Cybersecurite</span>
+            <span class="veille-date">Mars 2025</span>
+          </div>
+          <h4>Les failles zero-day : comprendre et anticiper</h4>
+          <p>
+            Etude des vulnerabilites zero-day et de leur cycle de vie, depuis la decouverte par des chercheurs jusqu'a la publication des correctifs. Analyse de cas concrets recents affectant des logiciels grand public.
+          </p>
+          <div class="veille-source">
+            <span class="veille-source-label">Source</span>
+            <a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener">cert.ssi.gouv.fr</a>
+          </div>
+        </div>
+
+        <div class="veille-card reveal">
+          <div class="veille-card-meta">
+            <span class="veille-category">Developpement</span>
+            <span class="veille-date">Fev. 2025</span>
+          </div>
+          <h4>L'essor des LLM dans les outils de developpement</h4>
+          <p>
+            Panorama des assistants IA integres aux IDEs (GitHub Copilot, Cursor, etc.) et leur impact sur la productivite des developpeurs. Reflexion sur les bonnes pratiques et les limites de ces outils.
+          </p>
+          <div class="veille-source">
+            <span class="veille-source-label">Source</span>
+            <a href="https://github.blog/" target="_blank" rel="noopener">github.blog</a>
+          </div>
+        </div>
+
+        <div class="veille-card reveal">
+          <div class="veille-card-meta">
+            <span class="veille-category">Infrastructure</span>
+            <span class="veille-date">Jan. 2025</span>
+          </div>
+          <h4>Conteneurisation avec Docker et orchestration Kubernetes</h4>
+          <p>
+            Introduction aux principes de la conteneurisation, comparaison avec les machines virtuelles, et premiers pas avec Docker Compose pour orchestrer des environnements de developpement locaux.
+          </p>
+          <div class="veille-source">
+            <span class="veille-source-label">Source</span>
+            <a href="https://docs.docker.com/" target="_blank" rel="noopener">docs.docker.com</a>
+          </div>
+        </div>
+
+        <div class="veille-card reveal">
+          <div class="veille-card-meta">
+            <span class="veille-category">Cybersecurite</span>
+            <span class="veille-date">Dec. 2024</span>
+          </div>
+          <h4>RGPD et securite des donnees personnelles</h4>
+          <p>
+            Analyse des obligations legales liees au RGPD pour les developpeurs : chiffrement, pseudonymisation, droit a l'oubli. Etude des sanctions recentes infligees par la CNIL.
+          </p>
+          <div class="veille-source">
+            <span class="veille-source-label">Source</span>
+            <a href="https://www.cnil.fr/" target="_blank" rel="noopener">cnil.fr</a>
+          </div>
+        </div>
+
+        <div class="veille-card reveal">
+          <div class="veille-card-meta">
+            <span class="veille-category">Developpement</span>
+            <span class="veille-date">Nov. 2024</span>
+          </div>
+          <h4>API REST vs GraphQL : quand choisir quoi ?</h4>
+          <p>
+            Comparaison technique entre les architectures REST et GraphQL, avec des exemples d'implementation en Java/Spring Boot. Analyse des cas d'usage ou chaque approche est plus adaptee.
+          </p>
+          <div class="veille-source">
+            <span class="veille-source-label">Source</span>
+            <a href="https://graphql.org/" target="_blank" rel="noopener">graphql.org</a>
+          </div>
+        </div>
+
+        <div class="veille-card reveal">
+          <div class="veille-card-meta">
+            <span class="veille-category">Reseaux</span>
+            <span class="veille-date">Oct. 2024</span>
+          </div>
+          <h4>IPv6 : adoption progressive et enjeux pour les sysadmins</h4>
+          <p>
+            Etat de l'adoption d'IPv6 en France et dans le monde, differences fondamentales avec IPv4, et impacts pratiques sur la configuration des reseaux d'entreprise et la securite perimetre.
+          </p>
+          <div class="veille-source">
+            <span class="veille-source-label">Source</span>
+            <a href="https://www.arcep.fr/" target="_blank" rel="noopener">arcep.fr</a>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -307,7 +417,7 @@
   <section id="projets" class="section">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-num">03</span>
+        <span class="section-num">05</span>
         <h2>Projets</h2>
       </div>
 
@@ -353,10 +463,10 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contact" class="section">
+  <section id="contact" class="section section-alt">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-num">05</span>
+        <span class="section-num">06</span>
         <h2>Contact</h2>
       </div>
       <p class="section-intro reveal">N'hesitez pas a me contacter pour toute opportunite de stage ou d'emploi.</p>
@@ -365,12 +475,6 @@
           <span class="contact-label">Email</span>
           <span class="contact-value"><a href="mailto:manahau.pitomai01@gmail.com">manahau.pitomai01@gmail.com</a></span>
         </div>
-<!--
-        <div class="contact-row">
-          <span class="contact-label">LinkedIn</span>
-          <span class="contact-value"><a href="#">linkedin.com/in/manahau-pitomai</a></span>
-        </div>
--->
         <div class="contact-row">
           <span class="contact-label">GitHub</span>
           <span class="contact-value"><a href="https://github.com/yopitech/">github.com/yopitech</a></span>

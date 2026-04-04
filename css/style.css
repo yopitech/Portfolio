@@ -12,7 +12,7 @@
 }
 
 html {
-  font-size: clamp(75%, 1vw + 60%, 85%);
+  font-size: 20px;
   overflow-x: hidden;
 }
 
@@ -21,6 +21,7 @@ body {
   color: #2c2a27;
   line-height: 1.6;
 }
+
 
 /* ═══════════════════════════════════════
    HEADER / NAV
@@ -31,7 +32,7 @@ nav {
   top: 0;
   left: 0;
   right: 0;
-  height: 64px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -50,7 +51,7 @@ nav.scrolled {
 
 .nav-logo {
   font-family: "Ubuntu Mono", monospace;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   color: #2c2a27;
@@ -64,7 +65,7 @@ nav.scrolled {
 
 .nav-links a {
   font-family: "Ubuntu Mono", monospace;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #6e6b65;
@@ -128,7 +129,7 @@ nav.scrolled {
 /* Mobile menu */
 .mobile-menu {
   position: fixed;
-  top: 64px;
+  top: 68px;
   left: 0;
   right: 0;
   background: #f7f5f2;
@@ -165,6 +166,7 @@ nav.scrolled {
   color: #2c2a27;
 }
 
+
 /* ═══════════════════════════════════════
    SECTIONS COMMUNES
 ═══════════════════════════════════════ */
@@ -178,7 +180,7 @@ section {
 }
 
 .container {
-  max-width: 960px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
@@ -199,8 +201,7 @@ section {
 }
 
 .section-header h2 {
-  font-family: "Ubuntu", sans-serif;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #2c2a27;
@@ -213,6 +214,7 @@ section {
   max-width: 520px;
 }
 
+
 /* ═══════════════════════════════════════
    HERO
 ═══════════════════════════════════════ */
@@ -222,12 +224,12 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: calc(64px + 60px) 5% 80px;
+  padding: calc(68px + 60px) 5% 80px;
   position: relative;
 }
 
 .hero-inner {
-  max-width: 960px;
+  max-width: 1000px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -236,8 +238,8 @@ section {
 
 .hero-photo {
   flex-shrink: 0;
-  width: 180px;
-  height: 180px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
   overflow: hidden;
   border: 1px solid #d5d1cb;
@@ -278,8 +280,7 @@ section {
 }
 
 .hero h1 {
-  font-family: "Ubuntu", sans-serif;
-  font-size: clamp(4.5rem, 8vw, 7rem);
+  font-size: clamp(4.5rem, 8vw, 7.5rem);
   font-weight: 700;
   line-height: 1.0;
   margin-bottom: 24px;
@@ -309,7 +310,7 @@ section {
 
 .btn-primary {
   display: inline-block;
-  padding: 14px 32px;
+  padding: 16px 36px;
   background: #2c2a27;
   color: #ffffff;
   font-family: "Ubuntu Mono", monospace;
@@ -328,7 +329,7 @@ section {
 
 .btn-ghost {
   display: inline-block;
-  padding: 14px 32px;
+  padding: 16px 36px;
   background: transparent;
   color: #2c2a27;
   font-family: "Ubuntu Mono", monospace;
@@ -344,42 +345,6 @@ section {
   border-color: #2c2a27;
 }
 
-.hero-scroll {
-  position: absolute;
-  bottom: 40px;
-  left: 5%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.hero-scroll span {
-  font-family: "Ubuntu Mono", monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #6e6b65;
-  writing-mode: vertical-rl;
-}
-
-.scroll-line {
-  width: 1px;
-  height: 60px;
-  background: linear-gradient(to bottom, #d5d1cb, transparent);
-  animation: scrollPulse 2s ease-in-out infinite;
-}
-
-@keyframes scrollPulse {
-  0%,
-  100% {
-    opacity: 0.4;
-    transform: scaleY(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scaleY(0.6);
-  }
-}
 
 /* ═══════════════════════════════════════
    À PROPOS
@@ -409,7 +374,7 @@ section {
 
 .stat-card {
   background: #f7f5f2;
-  padding: 28px 24px;
+  padding: 32px 28px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -419,15 +384,15 @@ section {
   background: #eeece8;
 }
 
-.stat-card .stat-num {
+.stat-num {
   font-family: "Ubuntu Mono", monospace;
-  font-size: 2.4rem;
+  font-size: 2.8rem;
   font-weight: 700;
   line-height: 1;
   color: #3d6b4f;
 }
 
-.stat-card .stat-label {
+.stat-label {
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
@@ -435,8 +400,9 @@ section {
   color: #6e6b65;
 }
 
+
 /* ═══════════════════════════════════════
-   COMPÉTENCES — CARDS
+   COMPÉTENCES
 ═══════════════════════════════════════ */
 
 .skills-categories {
@@ -466,16 +432,15 @@ section {
 
 .skill-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 10px;
 }
 
 .skill-card {
   background: #ffffff;
   border: 1px solid #d5d1cb;
-  padding: 18px 20px;
-  transition: border-color 0.2s ease, transform 0.2s ease,
-    box-shadow 0.2s ease;
+  padding: 20px 22px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   cursor: default;
 }
 
@@ -504,7 +469,7 @@ section {
 
 .skill-card-name {
   font-family: "Ubuntu Mono", monospace;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: #2c2a27;
   flex: 1;
@@ -512,7 +477,7 @@ section {
 
 .skill-card-pct {
   font-family: "Ubuntu Mono", monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #3d6b4f;
   font-weight: 700;
 }
@@ -530,6 +495,97 @@ section {
   border-radius: 1px;
   transition: width 1.1s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+
+/* ═══════════════════════════════════════
+   VEILLE INFORMATIQUE
+═══════════════════════════════════════ */
+
+.veille-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.veille-card {
+  background: #ffffff;
+  border: 1px solid #d5d1cb;
+  padding: 32px 28px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.veille-card:hover {
+  border-color: #3d6b4f;
+  transform: translateY(-2px);
+}
+
+.section-alt .veille-card {
+  background: #f7f5f2;
+}
+
+.veille-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.veille-category {
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3d6b4f;
+  background: #dceae1;
+  padding: 3px 10px;
+}
+
+.veille-date {
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 0.7rem;
+  color: #6e6b65;
+}
+
+.veille-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.4;
+  color: #2c2a27;
+}
+
+.veille-card p {
+  font-size: 0.88rem;
+  color: #6e6b65;
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+
+.veille-source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.veille-source-label {
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6e6b65;
+}
+
+.veille-source a {
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 0.75rem;
+  color: #3d6b4f;
+  transition: opacity 0.2s ease;
+}
+
+.veille-source a:hover {
+  opacity: 0.7;
+}
+
 
 /* ═══════════════════════════════════════
    PROJETS
@@ -599,12 +655,11 @@ section {
 
 .project-icon {
   display: block;
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   margin-bottom: 16px;
 }
 
 .project-card h4 {
-  font-family: "Ubuntu", sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   margin-bottom: 4px;
@@ -622,7 +677,7 @@ section {
 }
 
 .project-card p:not(.project-type) {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: #6e6b65;
   line-height: 1.7;
   flex: 1;
@@ -645,6 +700,7 @@ section {
   border: 1px solid #d5d1cb;
   padding: 2px 10px;
 }
+
 
 /* ═══════════════════════════════════════
    PARCOURS / TIMELINE
@@ -700,7 +756,6 @@ section {
 }
 
 .tl-body h4 {
-  font-family: "Ubuntu", sans-serif;
   font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 4px;
@@ -718,10 +773,11 @@ section {
 }
 
 .tl-body p:not(.tl-org) {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: #6e6b65;
   line-height: 1.7;
 }
+
 
 /* ═══════════════════════════════════════
    CONTACT
@@ -735,7 +791,7 @@ section {
 .contact-row {
   display: flex;
   align-items: center;
-  padding: 18px 28px;
+  padding: 20px 28px;
   border-bottom: 1px solid #d5d1cb;
   gap: 32px;
   transition: background 0.2s ease;
@@ -774,6 +830,7 @@ section {
   opacity: 0.7;
 }
 
+
 /* ═══════════════════════════════════════
    FOOTER
 ═══════════════════════════════════════ */
@@ -788,6 +845,7 @@ footer {
   letter-spacing: 0.06em;
   color: #6e6b65;
 }
+
 
 /* ═══════════════════════════════════════
    SCROLLBAR
@@ -810,42 +868,6 @@ footer {
   background: #3d6b4f;
 }
 
-/* ═══════════════════════════════════════
-   SCROLL ANIMATIONS
-═══════════════════════════════════════ */
-
-.scroll-animate {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.scroll-animate.animate-fade-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.timeline-animate {
-  opacity: 0;
-  transform: translateX(-50px);
-  transition: all 0.6s ease-out;
-}
-
-.timeline-animate.animate-slide-in {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.project-animate {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.project-animate.animate-project-in {
-  opacity: 1;
-  transform: translateY(0);
-}
 
 /* ═══════════════════════════════════════
    RESPONSIVE
@@ -862,10 +884,6 @@ footer {
 }
 
 @media (max-width: 768px) {
-  nav {
-    padding: 0 5%;
-  }
-
   .nav-links {
     display: none;
   }
@@ -875,7 +893,7 @@ footer {
   }
 
   .hero {
-    padding: calc(64px + 40px) 5% 80px;
+    padding: calc(68px + 40px) 5% 80px;
   }
 
   .hero-inner {
@@ -885,8 +903,8 @@ footer {
   }
 
   .hero-photo {
-    width: 130px;
-    height: 130px;
+    width: 150px;
+    height: 150px;
   }
 
   .hero-desc {
@@ -897,10 +915,6 @@ footer {
 
   .hero-cta {
     justify-content: center;
-  }
-
-  .hero-scroll {
-    display: none;
   }
 
   section {
@@ -920,14 +934,14 @@ footer {
     grid-template-columns: 1fr 1fr;
   }
 
-  .timeline-animate {
-    transform: translateX(-30px);
+  .veille-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 480px) {
   html {
-    font-size: 55%;
+    font-size: 17px;
   }
 
   .about-stats {
@@ -948,11 +962,8 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-animate,
-  .timeline-animate,
-  .project-animate {
-    transition: none;
-    opacity: 1;
-    transform: none;
+  * {
+    transition: none !important;
+    animation: none !important;
   }
 }
