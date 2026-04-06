@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pitomai Manahau - Portfolio BTS SIO</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="script/script.js" defer></script>
 </head>
@@ -28,7 +25,6 @@
         <span></span><span></span><span></span>
       </button>
     </nav>
-
     <div class="mobile-menu" id="mobile-menu">
       <ul>
         <li><a href="#apropos" class="mobile-link">A propos</a></li>
@@ -43,13 +39,13 @@
 
   <!-- HERO -->
   <section id="accueil" class="hero">
-    <div class="hero-inner reveal">
+    <div class="hero-inner">
       <div class="hero-photo">
         <img src="img/photo.jpg" alt="Photo de Manahau Pitomai" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
         <div class="avatar-fallback">MP</div>
       </div>
       <div class="hero-text">
-        <p class="hero-label">Portfolio - BTS SIO SLAM</p>
+        <p class="hero-label">Portfolio — BTS SIO SLAM</p>
         <h1>Pitomai<br><em>Manahau</em></h1>
         <p class="hero-desc">Etudiant en 2eme annee de BTS SIO option SLAM au Lycee Diademe, Pirae. Passionne par le developpement web et logiciel.</p>
         <div class="hero-cta">
@@ -67,12 +63,12 @@
   <!-- A PROPOS -->
   <section id="apropos" class="section">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header">
         <span class="section-num">01</span>
         <h2>A propos</h2>
       </div>
       <div class="about-grid">
-        <div class="about-text reveal">
+        <div class="about-text">
           <p>
             Je suis etudiant en 2eme annee de BTS SIO (Systemes Informatiques aux Organisations), specialite SLAM (Solutions Logicielles et Applications Metiers). Ma formation m'a permis d'acquerir des competences solides en developpement web, en gestion de bases de donnees et en administration systemes et reseaux.
           </p>
@@ -80,7 +76,7 @@
             Je cherche a progresser continuellement dans le domaine de l'informatique. Mon experience en stage m'a confirme ma vocation pour le secteur IT.
           </p>
         </div>
-        <div class="about-stats reveal">
+        <div class="about-stats">
           <div class="stat-card">
             <span class="stat-num">2</span>
             <span class="stat-label">Ans de formation</span>
@@ -105,51 +101,44 @@
   <!-- PARCOURS -->
   <section id="parcours" class="section section-alt">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header">
         <span class="section-num">02</span>
         <h2>Parcours</h2>
       </div>
       <div class="timeline">
-
-        <div class="timeline-item reveal">
+		
+		<div class="timeline-item">
           <div class="tl-dot"></div>
-          <div class="tl-date">Jan. - Mars 2024</div>
-          <div class="tl-body">
-            <h4>Developpeur Web - Stage</h4>
-            <p class="tl-org">AgenceDev Paris - Paris (75)</p>
-            <p>Developpement de fonctionnalites pour des sites clients, integration de maquettes en HTML/CSS/JS, maintenance PHP et travail en equipe avec Git.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="tl-dot"></div>
-          <div class="tl-date">Juin - Aout 2023</div>
-          <div class="tl-body">
-            <h4>Technicien Support - Stage</h4>
-            <p class="tl-org">InfoCorp Solutions - Versailles (78)</p>
-            <p>Support utilisateurs N1/N2, installation de postes, gestion du parc informatique sous Active Directory et suivi de tickets GLPI.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal">
-          <div class="tl-dot"></div>
-          <div class="tl-date">2023 - 2026</div>
-          <div class="tl-body">
-            <h4>BTS SIO - Option SLAM</h4>
-            <p class="tl-org">Lycee Diademe - Pirae</p>
+          <div class="tl-date">2024 — 2026</div>
+          <div class="tl-content">
+            <h4>BTS SIO — Option SLAM</h4>
+            <p class="tl-org">Lycee Diademe — Pirae</p>
             <p>Developpement d'applications, administration systemes et reseaux, cybersecurite et gestion de projets.</p>
           </div>
         </div>
-
-        <div class="timeline-item reveal">
+        
+        <div class="timeline-item">
           <div class="tl-dot"></div>
-          <div class="tl-date">Juin 2023</div>
-          <div class="tl-body">
-            <h4>Baccalaureat General - Mention Bien</h4>
-            <p class="tl-org">Lycee Victor Hugo - Paris (75)</p>
-            <p>Specialites Mathematiques et NSI (Numerique et Sciences Informatiques).</p>
+          <div class="tl-date">19 Mai - 28 juin 2025 ET 16 Fev - 28 Mars 2026</div>
+          <div class="tl-content">
+            <h4>Developpement desktop — Stage</h4>
+            <p class="tl-org">DSFE - Himeuble Tehotu</p>
+            <p>Developpement d'une application desktop de la gestion des relevés de carrière des agents de la DSFE.
+			   Stage en équipe, versionnage de l'application avec git et
+			   utilisation de JavaFx pour le FrontEnd / Springboot pour le BackEnd.
+            </p>
           </div>
         </div>
+        
+		<div class="timeline-item">
+		  <div class="tl-dot"></div>
+		  <div class="tl-date">2022 - 2023</div>
+		  <div class="tl-content">
+			<h4>Baccalaureat STI2D — Mention Assez-bien</h4>
+			<p class="tl-org">Lycee Diademe — Pirae</p>
+			<p>Specialites Mathematiques / Physique-Chimie et SIN (Systèmes d'information et numérique).</p>
+		  </div>
+		</div>
 
       </div>
     </div>
@@ -158,19 +147,21 @@
   <!-- COMPETENCES -->
   <section id="competences" class="section">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header">
         <span class="section-num">03</span>
         <h2>Competences</h2>
       </div>
 
       <div class="skills-categories">
 
-        <div class="skill-group reveal">
+        <div class="skill-group">
           <div class="skill-group-title">Langages</div>
           <div class="skill-cards">
             <div class="skill-card">
               <div class="skill-card-header">
+<!--
                 <span class="skill-card-icon">🌐</span>
+-->
                 <span class="skill-card-name">HTML/CSS</span>
                 <span class="skill-card-pct">90%</span>
               </div>
@@ -178,7 +169,9 @@
             </div>
             <div class="skill-card">
               <div class="skill-card-header">
+<!--
                 <span class="skill-card-icon">⚡</span>
+-->
                 <span class="skill-card-name">JavaScript</span>
                 <span class="skill-card-pct">65%</span>
               </div>
@@ -186,7 +179,9 @@
             </div>
             <div class="skill-card">
               <div class="skill-card-header">
+<!--
                 <span class="skill-card-icon">🐘</span>
+-->
                 <span class="skill-card-name">PHP</span>
                 <span class="skill-card-pct">75%</span>
               </div>
@@ -194,7 +189,9 @@
             </div>
             <div class="skill-card">
               <div class="skill-card-header">
+<!--
                 <span class="skill-card-icon">🐍</span>
+-->
                 <span class="skill-card-name">Python</span>
                 <span class="skill-card-pct">60%</span>
               </div>
@@ -202,7 +199,9 @@
             </div>
             <div class="skill-card">
               <div class="skill-card-header">
+<!--
                 <span class="skill-card-icon">☕</span>
+-->
                 <span class="skill-card-name">Java</span>
                 <span class="skill-card-pct">70%</span>
               </div>
@@ -210,7 +209,9 @@
             </div>
             <div class="skill-card">
               <div class="skill-card-header">
+<!--
                 <span class="skill-card-icon">🗄️</span>
+-->
                 <span class="skill-card-name">SQL</span>
                 <span class="skill-card-pct">80%</span>
               </div>
@@ -219,12 +220,14 @@
           </div>
         </div>
 
-        <div class="skill-group reveal">
+        <div class="skill-group">
           <div class="skill-group-title">Bases de donnees</div>
           <div class="skill-cards">
             <div class="skill-card">
               <div class="skill-card-header">
+<!--
                 <span class="skill-card-icon">🐬</span>
+-->
                 <span class="skill-card-name">MySQL</span>
                 <span class="skill-card-pct">85%</span>
               </div>
@@ -232,7 +235,9 @@
             </div>
             <div class="skill-card">
               <div class="skill-card-header">
+<!--
                 <span class="skill-card-icon">🐬</span>
+-->
                 <span class="skill-card-name">SQLite</span>
                 <span class="skill-card-pct">55%</span>
               </div>
@@ -241,12 +246,14 @@
           </div>
         </div>
 
-        <div class="skill-group reveal">
+        <div class="skill-group">
           <div class="skill-group-title">Frameworks &amp; Librairies</div>
           <div class="skill-cards">
             <div class="skill-card">
               <div class="skill-card-header">
-                <span class="skill-card-icon">⚛️</span>
+<!--
+                <span class="skill-card-icon">🍃</span>
+-->
                 <span class="skill-card-name">SpringBoot</span>
                 <span class="skill-card-pct">70%</span>
               </div>
@@ -254,8 +261,10 @@
             </div>
             <div class="skill-card">
               <div class="skill-card-header">
-                <span class="skill-card-icon">🅱️</span>
-                <span class="skill-card-name">JavaFx</span>
+<!--
+                <span class="skill-card-icon">🖥️</span>
+-->
+                <span class="skill-card-name">JavaFX</span>
                 <span class="skill-card-pct">70%</span>
               </div>
               <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
@@ -263,12 +272,14 @@
           </div>
         </div>
 
-        <div class="skill-group reveal">
+        <div class="skill-group">
           <div class="skill-group-title">Outils</div>
           <div class="skill-cards">
             <div class="skill-card">
               <div class="skill-card-header">
+<!--
                 <span class="skill-card-icon">🐧</span>
+-->
                 <span class="skill-card-name">Linux</span>
                 <span class="skill-card-pct">70%</span>
               </div>
@@ -276,7 +287,9 @@
             </div>
             <div class="skill-card">
               <div class="skill-card-header">
+<!--
                 <span class="skill-card-icon">🐙</span>
+-->
                 <span class="skill-card-name">Git</span>
                 <span class="skill-card-pct">78%</span>
               </div>
@@ -284,7 +297,9 @@
             </div>
             <div class="skill-card">
               <div class="skill-card-header">
+<!--
                 <span class="skill-card-icon">💻</span>
+-->
                 <span class="skill-card-name">VS Code</span>
                 <span class="skill-card-pct">85%</span>
               </div>
@@ -292,7 +307,9 @@
             </div>
             <div class="skill-card">
               <div class="skill-card-header">
+<!--
                 <span class="skill-card-icon">🔄</span>
+-->
                 <span class="skill-card-name">Agile / Scrum</span>
                 <span class="skill-card-pct">70%</span>
               </div>
@@ -308,104 +325,104 @@
   <!-- VEILLE INFORMATIQUE -->
   <section id="veille" class="section section-alt">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header">
         <span class="section-num">04</span>
         <h2>Veille informatique</h2>
       </div>
 
-      <p class="section-intro reveal">
-        Suivi regulier des actualites du secteur IT : securite, developpement, nouvelles technologies et bonnes pratiques.
+      <p class="section-intro">
+        Suivi de l'evolution de NixOS, une distribution Linux atypique basee sur la gestion declarative et reproductible du systeme.
       </p>
 
       <div class="veille-grid">
 
-        <div class="veille-card reveal">
+        <div class="veille-card">
           <div class="veille-card-meta">
-            <span class="veille-category">Cybersecurite</span>
+            <span class="veille-category">NixOS</span>
+            <span class="veille-date">Nov. 2025</span>
+          </div>
+          <h4>NixOS 25.11 "Xantusia" — derniere version stable</h4>
+          <p>
+            Sortie fin novembre 2025, cette version apporte de nombreuses mises a jour de paquets et corrections. Elle sera maintenue avec des correctifs de securite jusqu'a juin 2026. La version precedente 25.05 "Warbler" est desormais en fin de vie depuis decembre 2025.
+          </p>
+          <div class="veille-source">
+            <span class="veille-source-label">Source</span>
+            <a href="https://nixos.org/blog/announcements/" target="_blank" rel="noopener">nixos.org/blog</a>
+          </div>
+        </div>
+
+        <div class="veille-card">
+          <div class="veille-card-meta">
+            <span class="veille-category">NixOS</span>
+            <span class="veille-date">Mai 2025</span>
+          </div>
+          <h4>NixOS 25.05 "Warbler" — partenariat avec Framework</h4>
+          <p>
+            La version 25.05 officialise un partenariat entre la NixOS Foundation et Framework Computer pour ameliorer le support materiel. Des membres de la communaute sont desormais impliques dans les tests et la documentation sur les appareils Framework.
+          </p>
+          <div class="veille-source">
+            <span class="veille-source-label">Source</span>
+            <a href="https://nixos.org/blog/announcements/" target="_blank" rel="noopener">nixos.org/blog</a>
+          </div>
+        </div>
+
+        <div class="veille-card">
+          <div class="veille-card-meta">
+            <span class="veille-category">NixOS</span>
             <span class="veille-date">Mars 2025</span>
           </div>
-          <h4>Les failles zero-day : comprendre et anticiper</h4>
+          <h4>Nouveau bureau de la NixOS Foundation</h4>
           <p>
-            Etude des vulnerabilites zero-day et de leur cycle de vie, depuis la decouverte par des chercheurs jusqu'a la publication des correctifs. Analyse de cas concrets recents affectant des logiciels grand public.
+            Le 4 mars 2025, un nouveau conseil d'administration de la NixOS Foundation a ete installe, premiere rotation officielle sous la nouvelle constitution adoptee par la communaute. Ron Efroni Rotman continue comme president, avec des roles plus structures pour soutenir l'ecosysteme Nix.
           </p>
           <div class="veille-source">
             <span class="veille-source-label">Source</span>
-            <a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener">cert.ssi.gouv.fr</a>
+            <a href="https://nixos.org/blog/announcements/" target="_blank" rel="noopener">nixos.org/blog</a>
           </div>
         </div>
 
-        <div class="veille-card reveal">
+        <div class="veille-card">
           <div class="veille-card-meta">
-            <span class="veille-category">Developpement</span>
-            <span class="veille-date">Fev. 2025</span>
-          </div>
-          <h4>L'essor des LLM dans les outils de developpement</h4>
-          <p>
-            Panorama des assistants IA integres aux IDEs (GitHub Copilot, Cursor, etc.) et leur impact sur la productivite des developpeurs. Reflexion sur les bonnes pratiques et les limites de ces outils.
-          </p>
-          <div class="veille-source">
-            <span class="veille-source-label">Source</span>
-            <a href="https://github.blog/" target="_blank" rel="noopener">github.blog</a>
-          </div>
-        </div>
-
-        <div class="veille-card reveal">
-          <div class="veille-card-meta">
-            <span class="veille-category">Infrastructure</span>
-            <span class="veille-date">Jan. 2025</span>
-          </div>
-          <h4>Conteneurisation avec Docker et orchestration Kubernetes</h4>
-          <p>
-            Introduction aux principes de la conteneurisation, comparaison avec les machines virtuelles, et premiers pas avec Docker Compose pour orchestrer des environnements de developpement locaux.
-          </p>
-          <div class="veille-source">
-            <span class="veille-source-label">Source</span>
-            <a href="https://docs.docker.com/" target="_blank" rel="noopener">docs.docker.com</a>
-          </div>
-        </div>
-
-        <div class="veille-card reveal">
-          <div class="veille-card-meta">
-            <span class="veille-category">Cybersecurite</span>
-            <span class="veille-date">Dec. 2024</span>
-          </div>
-          <h4>RGPD et securite des donnees personnelles</h4>
-          <p>
-            Analyse des obligations legales liees au RGPD pour les developpeurs : chiffrement, pseudonymisation, droit a l'oubli. Etude des sanctions recentes infligees par la CNIL.
-          </p>
-          <div class="veille-source">
-            <span class="veille-source-label">Source</span>
-            <a href="https://www.cnil.fr/" target="_blank" rel="noopener">cnil.fr</a>
-          </div>
-        </div>
-
-        <div class="veille-card reveal">
-          <div class="veille-card-meta">
-            <span class="veille-category">Developpement</span>
+            <span class="veille-category">NixOS</span>
             <span class="veille-date">Nov. 2024</span>
           </div>
-          <h4>API REST vs GraphQL : quand choisir quoi ?</h4>
+          <h4>NixOS 24.11 "Vicuna" — GNOME 47 et PostgreSQL 16</h4>
           <p>
-            Comparaison technique entre les architectures REST et GraphQL, avec des exemples d'implementation en Java/Spring Boot. Analyse des cas d'usage ou chaque approche est plus adaptee.
+            La release 24.11 inclut GNOME mis a jour en version 47, PostgreSQL qui passe par defaut a la version 16, et OpenSSL desormais en 3.3.x. Le wiki officiel nixos.org/wiki, lance en avril 2024, enrichit la documentation disponible pour les nouveaux utilisateurs.
           </p>
           <div class="veille-source">
             <span class="veille-source-label">Source</span>
-            <a href="https://graphql.org/" target="_blank" rel="noopener">graphql.org</a>
+            <a href="https://nixos.org/manual/nixos/stable/release-notes" target="_blank" rel="noopener">nixos.org/manual</a>
           </div>
         </div>
 
-        <div class="veille-card reveal">
+        <div class="veille-card">
           <div class="veille-card-meta">
-            <span class="veille-category">Reseaux</span>
-            <span class="veille-date">Oct. 2024</span>
+            <span class="veille-category">NixOS</span>
+            <span class="veille-date">Mai 2024</span>
           </div>
-          <h4>IPv6 : adoption progressive et enjeux pour les sysadmins</h4>
+          <h4>NixOS 24.05 "Uakari" — wiki officiel lance</h4>
           <p>
-            Etat de l'adoption d'IPv6 en France et dans le monde, differences fondamentales avec IPv4, et impacts pratiques sur la configuration des reseaux d'entreprise et la securite perimetre.
+            La version 24.05 marque le lancement du wiki officiel NixOS en avril 2024, avec un contenu migre depuis le wiki communautaire. Cette release ameliore egalement la gestion des paquets et renforce la documentation de reference pour les administrateurs systeme.
           </p>
           <div class="veille-source">
             <span class="veille-source-label">Source</span>
-            <a href="https://www.arcep.fr/" target="_blank" rel="noopener">arcep.fr</a>
+            <a href="https://nixos.org/manual/nixos/stable/release-notes" target="_blank" rel="noopener">nixos.org/manual</a>
+          </div>
+        </div>
+
+        <div class="veille-card">
+          <div class="veille-card-meta">
+            <span class="veille-category">NixOS</span>
+            <span class="veille-date">Oct. 2024</span>
+          </div>
+          <h4>NixCon 2024 — conference annuelle a Berlin</h4>
+          <p>
+            La NixCon 2024 s'est tenue du 25 au 27 octobre a Berlin. Cet evenement annuel rassemble les contributeurs et utilisateurs de Nix et NixOS pour des conferences, ateliers et discussions sur l'avenir du projet et de son ecosysteme.
+          </p>
+          <div class="veille-source">
+            <span class="veille-source-label">Source</span>
+            <a href="https://nixos.org/blog/announcements/" target="_blank" rel="noopener">nixos.org/blog</a>
           </div>
         </div>
 
@@ -416,16 +433,16 @@
   <!-- PROJETS -->
   <section id="projets" class="section">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header">
         <span class="section-num">05</span>
         <h2>Projets</h2>
       </div>
 
-      <p class="section-intro reveal">Projets personnels et missions de stage realises au cours de ma formation.</p>
+      <p class="section-intro">Projets personnels et missions de stage realises au cours de ma formation.</p>
 
       <div class="projects-grid">
 
-        <div class="project-card reveal">
+        <div class="project-card">
           <div class="project-tag">Personnel</div>
           <span class="project-icon">&#128722;</span>
           <h4>Projet personnel 1</h4>
@@ -436,7 +453,7 @@
           </div>
         </div>
 
-        <div class="project-card reveal">
+        <div class="project-card">
           <div class="project-tag">Personnel</div>
           <span class="project-icon">&#128161;</span>
           <h4>Projet personnel 2</h4>
@@ -447,7 +464,7 @@
           </div>
         </div>
 
-        <div class="project-card project-card--stage reveal">
+        <div class="project-card project-card--stage">
           <div class="project-tag project-tag--stage">Stage</div>
           <span class="project-icon">&#127760;</span>
           <h4>Projet de stage</h4>
@@ -465,19 +482,19 @@
   <!-- CONTACT -->
   <section id="contact" class="section section-alt">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header">
         <span class="section-num">06</span>
         <h2>Contact</h2>
       </div>
-      <p class="section-intro reveal">N'hesitez pas a me contacter pour toute opportunite de stage ou d'emploi.</p>
-      <div class="contact-grid reveal">
+      <p class="section-intro">N'hesitez pas a me contacter pour toute opportunite de stage ou d'emploi.</p>
+      <div class="contact-grid">
         <div class="contact-row">
           <span class="contact-label">Email</span>
           <span class="contact-value"><a href="mailto:manahau.pitomai01@gmail.com">manahau.pitomai01@gmail.com</a></span>
         </div>
         <div class="contact-row">
           <span class="contact-label">GitHub</span>
-          <span class="contact-value"><a href="https://github.com/yopitech/">github.com/yopitech</a></span>
+          <span class="contact-value"><a href="https://github.com/yopitech/" target="_blank" rel="noopener">github.com/yopitech</a></span>
         </div>
         <div class="contact-row">
           <span class="contact-label">Localisation</span>
@@ -489,8 +506,9 @@
 
   <!-- FOOTER -->
   <footer>
-    <p>&#169; 2026 Pitomai Manahau - BTS SIO 2eme annee</p>
+    <p>&#169; 2026 Pitomai Manahau — BTS SIO 2eme annee</p>
   </footer>
+
 
 </body>
 </html>

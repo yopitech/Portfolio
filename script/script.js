@@ -1,7 +1,6 @@
 'use strict';
 
 // BURGER / MENU MOBILE
-
 const burger = document.getElementById('burger');
 const mobileMenu = document.getElementById('mobile-menu');
 
@@ -25,15 +24,12 @@ document.addEventListener('keydown', e => {
 });
 
 // NAV : BORDURE AU SCROLL
-
 const navbar = document.getElementById('navbar');
-
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 20);
 }, { passive: true });
 
 // BARRES DE COMPÉTENCES
-
 const barObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -49,9 +45,7 @@ document.querySelectorAll('.skill-bar-fill').forEach(bar => {
 });
 
 // LIEN ACTIF DANS LA NAV
-
 const navLinks = document.querySelectorAll('.nav-links a');
-
 const activeObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
