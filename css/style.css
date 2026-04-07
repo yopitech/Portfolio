@@ -824,6 +824,7 @@ footer {
   .projects-grid { grid-template-columns: 1fr; }
   .skill-cards { grid-template-columns: 1fr 1fr; }
   .veille-grid { grid-template-columns: 1fr; }
+  .form-input-box { flex-direction: column; gap: 16px; }
 }
 
 @media (max-width: 480px) {
