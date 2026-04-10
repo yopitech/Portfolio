@@ -331,98 +331,98 @@
       </div>
 
       <p class="section-intro">
-        Suivi de l'evolution de NixOS, une distribution Linux atypique basee sur la gestion declarative et reproductible du systeme.
+        Suivi approfondi de NixOS : nouveautes techniques, comparaisons avec d'autres distributions et cas d'adoption reels en production.
       </p>
 
       <div class="veille-grid">
 
         <div class="veille-card">
           <div class="veille-card-meta">
-            <span class="veille-category">NixOS</span>
+            <span class="veille-category">Technique</span>
             <span class="veille-date">Nov. 2025</span>
           </div>
-          <h4>NixOS 25.11 "Xantusia" — derniere version stable</h4>
+          <h4>nixos-rebuild-ng : la commande centrale reecrite en Python</h4>
           <p>
-            Sortie fin novembre 2025, cette version apporte de nombreuses mises a jour de paquets et corrections. Elle sera maintenue avec des correctifs de securite jusqu'a juin 2026. La version precedente 25.05 "Warbler" est desormais en fin de vie depuis decembre 2025.
+            La commande <code>nixos-rebuild</code> — celle qui reconstruit et bascule le systeme — a ete entierement reecrite en Python et est devenue le defaut dans NixOS 25.11. L'ancien script Bash etait difficile a maintenir et a tester. La nouvelle version, appellee <code>nixos-rebuild-ng</code>, apporte une meilleure gestion des erreurs, des tests unitaires, et un support ameliore du SSH distant. Un changement discret mais fondamental pour la robustesse du systeme.
           </p>
           <div class="veille-source">
             <span class="veille-source-label">Source</span>
-            <a href="https://nixos.org/blog/announcements/" target="_blank" rel="noopener">nixos.org/blog</a>
+            <a href="https://wiki.nixos.org/wiki/Nixos-rebuild" target="_blank" rel="noopener">wiki.nixos.org — nixos-rebuild</a>
           </div>
         </div>
 
         <div class="veille-card">
           <div class="veille-card-meta">
-            <span class="veille-category">NixOS</span>
-            <span class="veille-date">Mai 2025</span>
+            <span class="veille-category">Comparatif</span>
+            <span class="veille-date">2024 — 2025</span>
           </div>
-          <h4>NixOS 25.05 "Warbler" — partenariat avec Framework</h4>
+          <h4>NixOS vs Arch Linux : deux philosophies opposees</h4>
           <p>
-            La version 25.05 officialise un partenariat entre la NixOS Foundation et Framework Computer pour ameliorer le support materiel. Des membres de la communaute sont desormais impliques dans les tests et la documentation sur les appareils Framework.
+            Arch Linux est imperatif : on installe, on configure manuellement, etape par etape. NixOS est declaratif : on decrit l'etat voulu du systeme dans un fichier, et Nix le construit. Arch offre une flexibilite immediate, NixOS garantit la reproductibilite totale. Des developpeurs temoignent : NixOS permet de configurer une nouvelle machine en 15 minutes avec une seule commande, la ou Arch demande des heures. En revanche, faire tourner un binaire proprietaire ou une lib C peut devenir un vrai casse-tete sous NixOS.
           </p>
           <div class="veille-source">
             <span class="veille-source-label">Source</span>
-            <a href="https://nixos.org/blog/announcements/" target="_blank" rel="noopener">nixos.org/blog</a>
+            <a href="https://pierrezemb.fr/posts/nixos-good-bad-ugly/" target="_blank" rel="noopener">pierrezemb.fr — 3 ans avec NixOS</a>
           </div>
         </div>
 
         <div class="veille-card">
           <div class="veille-card-meta">
-            <span class="veille-category">NixOS</span>
-            <span class="veille-date">Mars 2025</span>
+            <span class="veille-category">Comparatif</span>
+            <span class="veille-date">2024</span>
           </div>
-          <h4>Nouveau bureau de la NixOS Foundation</h4>
+          <h4>NixOS vs Ubuntu : la guerre des modeles de configuration</h4>
           <p>
-            Le 4 mars 2025, un nouveau conseil d'administration de la NixOS Foundation a ete installe, premiere rotation officielle sous la nouvelle constitution adoptee par la communaute. Ron Efroni Rotman continue comme president, avec des roles plus structures pour soutenir l'ecosysteme Nix.
+            Ubuntu utilise APT et un modele imperatif classique : on installe, on edite des fichiers de config eparpilles, et on espere que rien ne casse. NixOS centralise tout dans <code>configuration.nix</code> : le noyau, les services, les utilisateurs, les paquets. La grande difference ? Sous NixOS, deux paquets peuvent coexister avec des versions de bibliotheques incompatibles sans conflit, grace au <code>/nix/store</code> qui isole chaque dependance. Sous Ubuntu, ce genre de situation cree le fameux "dependency hell".
           </p>
           <div class="veille-source">
             <span class="veille-source-label">Source</span>
-            <a href="https://nixos.org/blog/announcements/" target="_blank" rel="noopener">nixos.org/blog</a>
+            <a href="https://fd93.me/nixos-to-ubuntu" target="_blank" rel="noopener">fd93.me — De NixOS a Ubuntu</a>
           </div>
         </div>
 
         <div class="veille-card">
           <div class="veille-card-meta">
-            <span class="veille-category">NixOS</span>
-            <span class="veille-date">Nov. 2024</span>
+            <span class="veille-category">Adoption</span>
+            <span class="veille-date">2024 — 2025</span>
           </div>
-          <h4>NixOS 24.11 "Vicuna" — GNOME 47 et PostgreSQL 16</h4>
+          <h4>Anduril Industries : NixOS deploye sur des drones militaires</h4>
           <p>
-            La release 24.11 inclut GNOME mis a jour en version 47, PostgreSQL qui passe par defaut a la version 16, et OpenSSL desormais en 3.3.x. Le wiki officiel nixos.org/wiki, lance en avril 2024, enrichit la documentation disponible pour les nouveaux utilisateurs.
+            Anduril Industries, entreprise americaine de defense (drones autonomes, surveillance IA), utilise NixOS et Nix en production depuis plusieurs annees. L'entreprise recrute activement des ingenieurs NixOS pour ses systemes embarques, notamment pour la guerre electronique. Elle a egalement sponsorise des projets comme le support CUDA dans Nixpkgs. Un cas d'usage rare et concret : NixOS pour garantir des builds reproductibles sur du materiel militaire embarque.
           </p>
           <div class="veille-source">
             <span class="veille-source-label">Source</span>
-            <a href="https://nixos.org/manual/nixos/stable/release-notes" target="_blank" rel="noopener">nixos.org/manual</a>
+            <a href="https://discourse.nixos.org/t/anduril-industries-electromagnetic-warfare-team-is-hiring/62569" target="_blank" rel="noopener">discourse.nixos.org — Anduril recrute</a>
           </div>
         </div>
 
         <div class="veille-card">
           <div class="veille-card-meta">
-            <span class="veille-category">NixOS</span>
+            <span class="veille-category">Technique</span>
+            <span class="veille-date">Nov. 2025</span>
+          </div>
+          <h4>NixOS n'est pas vraiment "immuable" — et c'est voulu</h4>
+          <p>
+            Contrairement a Fedora Silverblue ou Ubuntu Core, NixOS n'a pas un systeme de fichiers racine en lecture seule. Ce qui le distingue, c'est son modele <em>fonctionnel</em> : le repertoire <code>/nix/store</code> est immuable (chaque paquet a son propre hash), mais <code>/home</code>, <code>/etc</code> et <code>/var</code> restent accessibles en ecriture. Seul ce qui est declare dans la configuration est garanti reproductible. Cette nuance est souvent mal comprise, y compris par des utilisateurs Linux experimentes.
+          </p>
+          <div class="veille-source">
+            <span class="veille-source-label">Source</span>
+            <a href="https://allthingsopen.org/articles/nixos-most-powerful-linux-distro-2026" target="_blank" rel="noopener">allthingsopen.org — NixOS en 2026</a>
+          </div>
+        </div>
+
+        <div class="veille-card">
+          <div class="veille-card-meta">
+            <span class="veille-category">Adoption</span>
             <span class="veille-date">Mai 2024</span>
           </div>
-          <h4>NixOS 24.05 "Uakari" — wiki officiel lance</h4>
+          <h4>Des grandes entreprises adoptent Nix pour leurs environnements de dev</h4>
           <p>
-            La version 24.05 marque le lancement du wiki officiel NixOS en avril 2024, avec un contenu migre depuis le wiki communautaire. Cette release ameliore egalement la gestion des paquets et renforce la documentation de reference pour les administrateurs systeme.
+            La communaute NixOS recense des adoptions notables : Canonical (editeur d'Ubuntu) utilise Nix en interne pour certains outils, Coder le recommande officiellement pour les environnements de developpement, et des societes comme Flox batissent des produits commerciaux entiers autour de Nix pour le rendre accessible en entreprise. L'argument cle : les Nix Flakes permettent de versionner l'environnement de developpement comme du code, elimine le fameux "ca marche sur ma machine".
           </p>
           <div class="veille-source">
             <span class="veille-source-label">Source</span>
-            <a href="https://nixos.org/manual/nixos/stable/release-notes" target="_blank" rel="noopener">nixos.org/manual</a>
-          </div>
-        </div>
-
-        <div class="veille-card">
-          <div class="veille-card-meta">
-            <span class="veille-category">NixOS</span>
-            <span class="veille-date">Oct. 2024</span>
-          </div>
-          <h4>NixCon 2024 — conference annuelle a Berlin</h4>
-          <p>
-            La NixCon 2024 s'est tenue du 25 au 27 octobre a Berlin. Cet evenement annuel rassemble les contributeurs et utilisateurs de Nix et NixOS pour des conferences, ateliers et discussions sur l'avenir du projet et de son ecosysteme.
-          </p>
-          <div class="veille-source">
-            <span class="veille-source-label">Source</span>
-            <a href="https://nixos.org/blog/announcements/" target="_blank" rel="noopener">nixos.org/blog</a>
+            <a href="https://discourse.nixos.org/t/corporate-adoption-list/47578" target="_blank" rel="noopener">discourse.nixos.org — Liste d'adoptions</a>
           </div>
         </div>
 
