@@ -492,6 +492,14 @@ section { padding: 120px 6%; }
   color: #ffffff;
 }
 
+.skill-card-desc {
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 0.78rem;
+  color: #8b949e;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
 /* ═══════════════════════════════════════
    VEILLE INFORMATIQUE
 ═══════════════════════════════════════ */
