@@ -59,3 +59,40 @@ const activeObserver = new IntersectionObserver(entries => {
 document.querySelectorAll('section[id]').forEach(s => {
   activeObserver.observe(s);
 });
+
+
+
+//  LIGHTBOX
+ 
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCap = document.getElementById('lightbox-caption');
+const lightboxClose = document.getElementById('lightbox-close');
+ 
+document.querySelectorAll('.lightbox-trigger').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    lightboxImg.src = link.dataset.src;
+    lightboxImg.alt = link.dataset.caption || '';
+    lightboxCap.textContent = link.dataset.caption || '';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+ 
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+  lightboxImg.src = '';
+}
+ 
+lightboxClose.addEventListener('click', closeLightbox);
+ 
+lightbox.addEventListener('click', e => {
+  if (e.target === lightbox) closeLightbox();
+});
+ 
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
