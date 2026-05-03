@@ -5,22 +5,133 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pitomai Manahau | DSFE-AgentGest — Projet</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/png" href="../img/favicon.png"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-  <script src="script/script.js" defer></script>
+  <script src="../script/script.js" defer></script>
+  <style>
+    /* ── Thème bleu Tokyo Night pour cette page ─────────────────────── */
+    :root {
+      --tn-blue:      #7aa2f7;
+      --tn-blue-dim:  #7ba8d4;
+      --tn-blue-bg:   #111b25;
+      --tn-blue-card: #0d1a2a;
+      --tn-border:    #1c2a38;
+    }
+
+    /* Remplace l'accent vert sur tous les éléments de la page */
+    .hero h1 em                       { color: var(--tn-blue); }
+    .section-num                      { color: var(--tn-blue); }
+    .tl-date                          { color: var(--tn-blue); }
+    .tl-org                           { color: var(--tn-blue); }
+    .stat-num                         { color: var(--tn-blue); }
+    .skill-card-pct                   { color: var(--tn-blue); }
+    .skill-bar-fill                   { background: var(--tn-blue); }
+    .skill-group-title                { color: var(--tn-blue); }
+    .skill-group-title::after         { background: var(--tn-border); }
+    .veille-category                  {
+      color: var(--tn-blue);
+      background: var(--tn-blue-bg);
+    }
+    .veille-source a                  { color: var(--tn-blue); }
+    .contact-value a                  { color: var(--tn-blue); }
+    .tl-content                       {
+      background: var(--tn-blue-card);
+      border-color: var(--tn-border);
+    }
+    .timeline-item:hover .tl-content  {
+      box-shadow: 0 6px 20px rgba(122,162,247,0.12);
+      border-color: var(--tn-blue);
+    }
+    .veille-card:hover                {
+      border-color: var(--tn-blue);
+      box-shadow: 0 4px 20px rgba(122,162,247,0.10);
+    }
+    .skill-card:hover                 {
+      border-color: var(--tn-blue);
+      box-shadow: 0 4px 20px rgba(122,162,247,0.12);
+    }
+    .project-card:hover::before       { background: var(--tn-blue); }
+    .scroll-line                      {
+      background: linear-gradient(to bottom, var(--tn-blue), transparent);
+    }
+    .btn-primary                      {
+      background: var(--tn-blue);
+      border-color: var(--tn-blue);
+      color: #0d1117;
+    }
+    .btn-primary:hover                {
+      background: transparent;
+      color: var(--tn-blue);
+    }
+    .btn-ghost:hover                  {
+      border-color: var(--tn-blue);
+      color: var(--tn-blue);
+    }
+    .nav-links a::after               { background: var(--tn-blue); }
+    .nav-links a:hover,
+    .nav-links a.active               { color: #c9d1d9; }
+    .lightbox-close:hover             {
+      border-color: var(--tn-blue);
+      color: var(--tn-blue);
+    }
+    footer                            { color: var(--tn-blue); }
+
+    /* Tag stage */
+    .project-tag--stage               {
+      color: var(--tn-blue);
+      background: var(--tn-blue-bg);
+    }
+    .project-card--stage              { border-color: var(--tn-border); }
+
+    /* Liens code inline */
+    code { color: var(--tn-blue); }
+  </style>
+  <script>
+    /* Lightbox — garantit le fonctionnement indépendamment de script.js */
+    document.addEventListener('DOMContentLoaded', function () {
+      var lightbox  = document.getElementById('lightbox');
+      var lbImg     = document.getElementById('lightbox-img');
+      var lbCaption = document.getElementById('lightbox-caption');
+      var lbClose   = document.getElementById('lightbox-close');
+
+      document.querySelectorAll('.lightbox-trigger').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          lbImg.src             = el.dataset.src;
+          lbImg.alt             = el.dataset.caption || '';
+          lbCaption.textContent = el.dataset.caption || '';
+          lightbox.classList.add('open');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lbImg.src = '';
+      }
+
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    });
+  </script>
 </head>
 <body>
 
   <!-- HEADER -->
   <header>
     <nav id="navbar">
-      <a class="nav-logo" href="index.html">MP</a>
+      <a class="nav-logo" href="../index.html">MP</a>
       <ul class="nav-links">
-        <li><a href="index.html#apropos">À propos</a></li>
-        <li><a href="index.html#parcours">Parcours</a></li>
-        <li><a href="index.html#competences">Compétences</a></li>
-        <li><a href="index.html#veille">Veille</a></li>
-        <li><a href="index.html#projets" class="active">Projets</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="../index.html#apropos">À propos</a></li>
+        <li><a href="../index.html#parcours">Parcours</a></li>
+        <li><a href="../index.html#competences">Compétences</a></li>
+        <li><a href="../index.html#veille">Veille</a></li>
+        <li><a href="../index.html#projets" class="active">Projets</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
       </ul>
       <button class="burger" id="burger" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -28,25 +139,46 @@
     </nav>
     <div class="mobile-menu" id="mobile-menu">
       <ul>
-        <li><a href="index.html#apropos" class="mobile-link">À propos</a></li>
-        <li><a href="index.html#parcours" class="mobile-link">Parcours</a></li>
-        <li><a href="index.html#competences" class="mobile-link">Compétences</a></li>
-        <li><a href="index.html#veille" class="mobile-link">Veille</a></li>
-        <li><a href="index.html#projets" class="mobile-link">Projets</a></li>
-        <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
+        <li><a href="../index.html#apropos" class="mobile-link">À propos</a></li>
+        <li><a href="../index.html#parcours" class="mobile-link">Parcours</a></li>
+        <li><a href="../index.html#competences" class="mobile-link">Compétences</a></li>
+        <li><a href="../index.html#veille" class="mobile-link">Veille</a></li>
+        <li><a href="../index.html#projets" class="mobile-link">Projets</a></li>
+        <li><a href="../index.html#contact" class="mobile-link">Contact</a></li>
       </ul>
     </div>
   </header>
 
   <!-- HERO PROJET -->
-  <section id="accueil" class="hero" style="min-height: 52vh; padding-top: calc(68px + 48px);">
-    <div class="hero-inner" style="align-items: flex-start; gap: 0;">
+  <section
+    id="accueil"
+    class="hero"
+    style="min-height:52vh; padding-top:calc(68px + 48px);"
+  >
+    <div class="hero-inner" style="align-items:flex-start; gap:0;">
       <div class="hero-text">
-        <p style="font-family:'Ubuntu Mono',monospace; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:#7ba8d4; margin-bottom:18px;">Projet de stage</p>
-        <h1 style="font-size: clamp(3rem,6vw,5.5rem); margin-bottom:20px;">DSFE-<br><em style="color:#7ba8d4;">AgentGest</em></h1>
-        <p class="hero-desc">Application desktop de gestion des relevés de carrière des agents de la DSFE. Développée en binôme lors des stages de mai–juin 2025 et février–mars 2026.</p>
+        <p style="
+          font-family:'Ubuntu Mono',monospace;
+          font-size:0.72rem;
+          letter-spacing:0.18em;
+          text-transform:uppercase;
+          color:var(--tn-blue);
+          margin-bottom:18px;
+        ">Projet de stage</p>
+        <h1 style="
+          font-size:clamp(3rem,6vw,5.5rem);
+          margin-bottom:20px;
+        ">DSFE-<br><em>AgentGest</em></h1>
+        <p class="hero-desc">
+          Application desktop de gestion des relevés de carrière
+          des agents de la DSFE.
+          Développée en binôme lors des stages de mai–juin 2025
+          et février–mars 2026.
+        </p>
         <div class="hero-cta">
-          <a href="../index.html#projets" class="btn-ghost">← Retour aux projets</a>
+          <a href="../index.html#projets" class="btn-ghost">
+            ← Retour aux projets
+          </a>
         </div>
       </div>
     </div>
@@ -62,17 +194,32 @@
       <div class="about-grid">
         <div class="about-text">
           <p>
-            <strong style="color:#c9d1d9;">Direction des Solidarités, de la Famille et de l'Égalité (DSFE)</strong><br>
-            Avenue Prince Hinoi, Immeuble TE HOTU — Papeete, Polynésie française.
+            <strong style="color:#c9d1d9;">
+              Direction des Solidarités, de la Famille et de l'Égalité (DSFE)
+            </strong><br>
+            Avenue Prince Hinoi, Immeuble Te Hotu — Papeete,
+            Polynésie française.
           </p>
           <p>
-            La DSFE est un service administratif de la Polynésie française chargé des politiques sociales, familiales et d'égalité. Sa section <strong style="color:#7ba8d4;">Ressources Humaines</strong> gère les carrières d'un ensemble d'agents fonctionnaires : avancements, mouvements de personnel, documents réglementaires (arrêtés…).
+            La DSFE est un service administratif de la Polynésie française
+            chargé des politiques sociales, familiales et d'égalité.
+            Sa section <strong style="color:var(--tn-blue);">
+            Ressources Humaines</strong> gère les carrières d'un ensemble
+            d'agents fonctionnaires : avancements, mouvements de personnel,
+            documents réglementaires (arrêtés…).
           </p>
           <p>
-            <strong style="color:#7ba8d4;">Infrastructure rencontrée :</strong> postes Windows en réseau local, serveur MariaDB interne, forge logicielle Forgejo (Git) hébergée sur le réseau de la DSFE. Aucune connexion internet requise pour le fonctionnement de l'application.
+            <strong style="color:var(--tn-blue);">
+              Infrastructure rencontrée :
+            </strong>
+            postes Windows en réseau local,
+            parc informatique géré par les prestataires de la DSI.
           </p>
           <p>
-            <strong style="color:#7ba8d4;">Équipe de stage :</strong> deux stagiaires BTS SIO SLAM — ARAKINO Tearikitea &amp; PITOMAI Manahau — encadrés par le service informatique de la DSFE.
+            <strong style="color:var(--tn-blue);">Équipe de stage :</strong>
+            deux stagiaires BTS SIO SLAM —
+            ARAKINO Tearikitea &amp; PITOMAI Manahau —
+            encadrés par le service informatique de la DSFE.
           </p>
         </div>
         <div class="about-stats">
@@ -83,10 +230,6 @@
           <div class="stat-card">
             <span class="stat-num">12</span>
             <span class="stat-label">Semaines de stage</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">22</span>
-            <span class="stat-label">Tables en base</span>
           </div>
           <div class="stat-card">
             <span class="stat-num">MVC</span>
@@ -107,49 +250,71 @@
       <div class="about-grid">
         <div class="about-text">
           <p>
-            <strong style="color:#c9d1d9;">DSFE-AgentGest</strong> est une application desktop développée à la demande de la section RH de la DSFE pour <strong style="color:#7ba8d4;">remplacer la gestion Excel</strong> des relevés de carrière des agents par un système robuste, centralisé et sécurisé, reposant sur une base de données relationnelle MariaDB.
+            <strong style="color:#c9d1d9;">DSFE-AgentGest</strong>
+            est une application desktop développée à la demande
+            de la section RH de la DSFE pour
+            <strong style="color:var(--tn-blue);">
+              remplacer la gestion Excel
+            </strong>
+            des relevés de carrière des agents par un système robuste,
+            centralisé et sécurisé,
+            reposant sur une base de données MariaDB.
           </p>
           <p>
-            L'application suit un patron <strong style="color:#7ba8d4;">MVC pur Java</strong> (sans FXML) : les vues sont construites directement en code Java avec JavaFX, les contrôleurs orchestrent la logique métier, et l'accès aux données est délégué à des interfaces Spring Data JPA (<code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.85rem;">@Repository</code>). Spring Boot gère l'injection de dépendances entre toutes les couches.
-          </p>
-          <p>
-            Trois niveaux d'accès distincts sont gérés : <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.85rem;">ADMIN</code>, <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.85rem;">GESTIONNAIRE</code> (RH) et <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.85rem;">AGENT</code>. L'accès aux vues et actions CRUD est conditionné par le rôle vérifié à chaque ouverture de session.
+            L'application suit une architecture
+            <strong style="color:var(--tn-blue);">MVC pur Java</strong>
+            (sans FXML) : les vues sont construites directement en code Java
+            avec JavaFX, les contrôleurs orchestrent la logique métier,
+            et l'accès aux données est délégué à des interfaces
+            Spring Data JPA
+            (<code style="font-family:'Ubuntu Mono',monospace; font-size:0.85rem;">
+              @Repository
+            </code>).
+            Spring Boot gère l'injection de dépendances entre toutes les
+            couches.
           </p>
         </div>
         <div class="about-text">
-          <p style="margin-bottom:12px;"><strong style="color:#c9d1d9; font-family:'Ubuntu Mono',monospace; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase;">Stack technique</strong></p>
-          <div class="skill-cards" style="grid-template-columns: 1fr 1fr;">
-            <div class="skill-card" style="border-color:#1c2a38;">
+          <p style="
+            margin-bottom:12px;
+            color:#c9d1d9;
+            font-family:'Ubuntu Mono',monospace;
+            font-size:0.78rem;
+            letter-spacing:0.08em;
+            text-transform:uppercase;
+          ">Stack technique</p>
+          <div class="skill-cards" style="grid-template-columns:1fr 1fr;">
+            <div class="skill-card">
               <div class="skill-card-header">
                 <i class="devicon-java-plain skill-card-icon"></i>
                 <span class="skill-card-name">Java 21</span>
               </div>
             </div>
-            <div class="skill-card" style="border-color:#1c2a38;">
+            <div class="skill-card">
               <div class="skill-card-header">
                 <i class="devicon-spring-plain skill-card-icon"></i>
                 <span class="skill-card-name">Spring Boot 4</span>
               </div>
             </div>
-            <div class="skill-card" style="border-color:#1c2a38;">
+            <div class="skill-card">
               <div class="skill-card-header">
                 <i class="devicon-java-plain skill-card-icon"></i>
                 <span class="skill-card-name">JavaFX 21</span>
               </div>
             </div>
-            <div class="skill-card" style="border-color:#1c2a38;">
+            <div class="skill-card">
               <div class="skill-card-header">
                 <i class="devicon-mariadb-plain skill-card-icon"></i>
                 <span class="skill-card-name">MariaDB</span>
               </div>
             </div>
-            <div class="skill-card" style="border-color:#1c2a38;">
+            <div class="skill-card">
               <div class="skill-card-header">
                 <i class="devicon-git-plain skill-card-icon"></i>
                 <span class="skill-card-name">Git / Forgejo</span>
               </div>
             </div>
-            <div class="skill-card" style="border-color:#1c2a38;">
+            <div class="skill-card">
               <div class="skill-card-header">
                 <i class="devicon-jira-plain skill-card-icon"></i>
                 <span class="skill-card-name">Maven</span>
@@ -175,7 +340,23 @@
           <div class="tl-date">Existant</div>
           <div class="tl-content">
             <h4>Gestion Excel fragmentée</h4>
-            <p>La section RH de la DSFE gérait jusqu'alors les relevés de carrière de ses agents sous Microsoft Excel : fichiers dispersés, risques d'écrasement de données, absence de contrôle d'intégrité et aucune gestion des droits d'accès. Cette situation rendait les recherches chronophages et exposait les données à des erreurs humaines.</p>
+            <p>
+              La section RH de la DSFE gérait jusqu'alors les relevés
+              de carrière de ses agents sous Microsoft Excel :
+              fichiers dispersés, risques d'écrasement de données
+              et absence de contrôle d'intégrité.
+              Cette situation rendait les recherches chronophages
+              et exposait les données à des erreurs humaines.
+            </p>
+          </div>
+          <div class="tl-content" style="margin-top:12px;">
+            <h4>Application Cedit</h4>
+            <p>
+              Ils disposaient ensuite d'une application « Cedit »
+              gérant les relevés de carrière, mais son interface n'était
+              pas épurée : trop d'informations éparpillées,
+              expérience utilisateur peu intuitive.
+            </p>
           </div>
         </div>
 
@@ -184,7 +365,14 @@
           <div class="tl-date">Besoin</div>
           <div class="tl-content">
             <h4>Centraliser et sécuriser les données des agents</h4>
-            <p>Remplacer Excel par une application desktop avec base de données relationnelle permettant : la gestion des mouvements de personnel, des promotions/avancements, des documents réglementaires (arrêtés), des données personnelles (enfants, diplômes), et l'accès différencié selon le rôle de l'utilisateur connecté.</p>
+            <p>
+              Remplacer Excel et Cedit par une application desktop
+              avec base de données relationnelle permettant :
+              la gestion des mouvements de personnel,
+              des promotions/avancements,
+              des documents réglementaires (arrêtés)
+              et des données personnelles (enfants, diplômes).
+            </p>
           </div>
         </div>
 
@@ -193,7 +381,14 @@
           <div class="tl-date">Contraintes techniques</div>
           <div class="tl-content">
             <h4>Environnement Windows, réseau local, équipe</h4>
-            <p>Postes cibles sous Windows, application fonctionnant exclusivement en réseau local (pas d'accès internet). Développement en binôme avec versionnage Git obligatoire sur la forge Forgejo de la DSFE. Stack imposée : Java 21, JavaFX, Spring Boot, MariaDB.</p>
+            <p>
+              Postes cibles sous Windows,
+              application fonctionnant exclusivement en réseau local
+              (pas d'accès internet).
+              Développement en binôme avec versionnage Git obligatoire
+              sur la forge Forgejo de la DSFE.
+              Stack imposée : Java 21, JavaFX, Spring Boot, MariaDB.
+            </p>
           </div>
         </div>
 
@@ -202,7 +397,13 @@
           <div class="tl-date">Contraintes organisationnelles</div>
           <div class="tl-content">
             <h4>Livraison en deux sessions de stage</h4>
-            <p>La V1.0 (fonctionnalités gestionnaire RH) a été livrée à l'issue du premier stage (mai–juin 2025). La V2.0 (gestion des habilitations, statistiques, fonctionnalités agent) a été développée lors du second stage (février–mars 2026), avec reprise du code versionné entre les deux sessions.</p>
+            <p>
+              Une application web de gestion des relevés de carrière
+              a été livrée à l'issue du premier stage (mai–juin 2025).
+              Une application desktop a ensuite été développée
+              puis livrée lors du second stage (février–mars 2026),
+              avec reprise de la base de données entre les deux sessions.
+            </p>
           </div>
         </div>
 
@@ -220,44 +421,102 @@
       <div class="skills-categories">
 
         <div class="skill-group">
-          <div class="skill-group-title">Version 1.0 — Priorité gestionnaire RH</div>
+          <div class="skill-group-title">
+            Version 1.0 — Priorité gestionnaire RH
+          </div>
           <div class="veille-grid">
+
             <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Gestionnaire</span></div>
+              <div class="veille-card-meta">
+                <span class="veille-category">Gestionnaire</span>
+              </div>
               <h4>CRUD complet agents &amp; relevés</h4>
-              <p>Création, lecture, modification et suppression des agents et de leurs relevés de carrière : mouvements de personnel, promotions/avancements, documents réglementaires associés.</p>
+              <p>
+                Création, lecture, modification et suppression des agents
+                et de leurs relevés de carrière :
+                mouvements de personnel, promotions/avancements,
+                documents réglementaires associés.
+              </p>
             </div>
+
             <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Gestionnaire</span></div>
+              <div class="veille-card-meta">
+                <span class="veille-category">Gestionnaire</span>
+              </div>
               <h4>Fiche détaillée agent</h4>
-              <p>Vue <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">Detail_Agent</code> affichant les dernières informations consolidées d'un agent : identité, poste, affectation, grade, statut, diplômes et enfants à charge.</p>
+              <p>
+                Vue
+                <code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">
+                  Detail_Agent
+                </code>
+                affichant les dernières informations consolidées d'un agent :
+                identité, poste, affectation, grade, statut,
+                diplômes et enfants à charge.
+              </p>
             </div>
+
             <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Gestionnaire</span></div>
+              <div class="veille-card-meta">
+                <span class="veille-category">Gestionnaire</span>
+              </div>
               <h4>Gestion documentaire</h4>
-              <p>Visualisation et téléchargement des fichiers (arrêtés, pièces jointes) rattachés aux relevés via la <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">Vue_Document</code>. Lecture des métadonnées des photos d'agents.</p>
+              <p>
+                Visualisation et téléchargement des fichiers
+                (arrêtés, pièces jointes) rattachés aux relevés
+                via la
+                <code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">
+                  Vue_Document
+                </code>.
+              </p>
             </div>
+
           </div>
         </div>
 
         <div class="skill-group">
-          <div class="skill-group-title">Version 2.0 — Habilitations &amp; statistiques</div>
+          <div class="skill-group-title">
+            Version 2.0 — Habilitations &amp; statistiques
+          </div>
           <div class="veille-grid">
+
             <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Admin</span></div>
+              <div class="veille-card-meta">
+                <span class="veille-category">Admin</span>
+              </div>
               <h4>Gestion des droits</h4>
-              <p>Attribution et révocation des rôles <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">ADMIN</code>, <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">GESTIONNAIRE</code>, <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">AGENT</code> pour toutes les personnes du système.</p>
+              <p>
+                Attribution et révocation des rôles
+                <code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">ADMIN</code>,
+                <code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">GESTIONNAIRE</code>,
+                <code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">AGENT</code>
+                pour toutes les personnes du système.
+              </p>
             </div>
+
             <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Admin</span></div>
+              <div class="veille-card-meta">
+                <span class="veille-category">Admin</span>
+              </div>
               <h4>Statistiques</h4>
-              <p>Tableaux de bord : nombre d'agents par catégorie et par affectation, nombre de changements d'affectation sur une période, suivi des formations.</p>
+              <p>
+                Tableaux de bord : nombre d'agents par catégorie
+                et par affectation, nombre de changements d'affectation
+                sur une période, suivi des formations.
+              </p>
             </div>
+
             <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Agent</span></div>
+              <div class="veille-card-meta">
+                <span class="veille-category">Agent</span>
+              </div>
               <h4>Consultation en lecture seule</h4>
-              <p>Un agent peut consulter et imprimer son propre relevé de carrière ainsi que ses informations personnelles, sans aucune possibilité de modification.</p>
+              <p>
+                Un agent peut consulter et imprimer son propre relevé
+                de carrière ainsi que ses informations personnelles,
+                sans aucune possibilité de modification.
+              </p>
             </div>
+
           </div>
         </div>
 
@@ -273,45 +532,74 @@
         <h2>Architecture technique</h2>
       </div>
       <div class="skills-categories">
-
         <div class="skill-group">
           <div class="skill-group-title">Flux de données MVC</div>
           <div class="timeline">
+
             <div class="timeline-item">
               <div class="tl-dot"></div>
               <div class="tl-date">Couche Vue (V)</div>
               <div class="tl-content">
                 <h4>JavaFX pur Java — sans FXML</h4>
-                <p>Chaque écran est une classe Java instanciant directement les composants JavaFX (<code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">VBox</code>, <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">HBox</code>, <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">TableView</code>…). Cette approche permet une maîtrise totale du code sans fichier FXML intermédiaire.</p>
+                <p>
+                  Chaque écran est une classe Java instanciant directement
+                  les composants JavaFX
+                  (<code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">VBox</code>,
+                  <code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">HBox</code>,
+                  <code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">TableView</code>…).
+                  Cette approche permet une maîtrise totale du code.
+                </p>
               </div>
             </div>
+
             <div class="timeline-item">
               <div class="tl-dot"></div>
               <div class="tl-date">Couche Contrôleur (C)</div>
               <div class="tl-content">
                 <h4>Logique métier &amp; validations</h4>
-                <p>Réception des événements utilisateur (clics, saisies), validations des données saisies, et délégation des opérations CRUD à la couche Repository. Vérification des habilitations avant chaque action sensible.</p>
+                <p>
+                  Réception des événements utilisateur (clics, saisies),
+                  validations des données saisies,
+                  et délégation des opérations CRUD à la couche Repository.
+                  Vérification des habilitations avant chaque action sensible.
+                </p>
               </div>
             </div>
+
             <div class="timeline-item">
               <div class="tl-dot"></div>
               <div class="tl-date">Couche Repository (DAO)</div>
               <div class="tl-content">
                 <h4>Spring Data JPA — @Repository</h4>
-                <p>Interfaces héritant de <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">JpaRepository&lt;Entité, ID&gt;</code>. Les requêtes CRUD standard sont générées automatiquement par Spring ; les requêtes métier complexes sont déclarées en JPQL.</p>
+                <p>
+                  Interfaces héritant de
+                  <code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">
+                    JpaRepository&lt;Entité, ID&gt;
+                  </code>.
+                  Les requêtes CRUD standard sont générées automatiquement
+                  par Spring ; les requêtes métier complexes
+                  sont déclarées en JPQL.
+                </p>
               </div>
             </div>
+
             <div class="timeline-item">
               <div class="tl-dot"></div>
               <div class="tl-date">Couche Modèle (M)</div>
               <div class="tl-content">
                 <h4>Entités JPA — 22 tables</h4>
-                <p>Classes Java annotées <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">@Entity</code> représentant les 22 tables de la base : tables de référence (grades, statuts, filières…) et tables métier (agents, mouvements, promotions, documents…).</p>
+                <p>
+                  Classes Java annotées
+                  <code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">
+                    @Entity
+                  </code>
+                  représentant la totalité des tables de la base.
+                </p>
               </div>
             </div>
+
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -325,66 +613,35 @@
       </div>
       <div class="skills-categories">
 
-        <!-- GÉRER LE PATRIMOINE INFORMATIQUE -->
-        <div class="skill-group">
-          <div class="skill-group-title">Gérer le patrimoine informatique</div>
-          <div class="veille-grid">
-
-            <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Patrimoine</span></div>
-              <h4>Inventaire des licences</h4>
-              <p>Recensement et suivi des licences logicielles de la DSFE via GLPI : identification des logiciels installés sur les postes, association aux utilisateurs, et vérification de la conformité des licences.</p>
-              <div class="veille-source">
-                <span class="veille-source-label">Preuve</span>
-                <a href="#" class="lightbox-trigger" data-src="img/preuves/glpi-inventaire.png" data-caption="Inventaire des licences GLPI — DSFE">Voir le screenshot</a>
-              </div>
-            </div>
-
-            <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Patrimoine</span></div>
-              <h4>Habilitations des utilisateurs</h4>
-              <p>Gestion des accès et fédération des identités avec Keycloak pour l'authentification centralisée des agents DSFE. Configuration des rôles et des politiques d'accès aux ressources applicatives.</p>
-              <div class="veille-source">
-                <span class="veille-source-label">Preuve</span>
-                <a href="#" class="lightbox-trigger" data-src="img/preuves/keycloak.png" data-caption="Habilitations Keycloak — DSFE-AgentGest">Voir le screenshot</a>
-              </div>
-            </div>
-
-            <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Patrimoine</span></div>
-              <h4>Sauvegardes &amp; restauration</h4>
-              <p>Configuration des sauvegardes automatiques de la base MariaDB de production, vérification de l'intégrité des dumps générés, et procédure de restauration testée avant déploiement.</p>
-              <div class="veille-source">
-                <span class="veille-source-label">Preuve</span>
-                <a href="#" class="lightbox-trigger" data-src="img/preuves/sauvegarde.png" data-caption="Sauvegardes &amp; restauration — DSFE-AgentGest">Voir le screenshot</a>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
         <!-- RÉPONDRE AUX INCIDENTS -->
         <div class="skill-group">
-          <div class="skill-group-title">Répondre aux incidents et demandes d'assistance</div>
+          <div class="skill-group-title">
+            Répondre aux incidents et demandes d'assistance
+          </div>
           <div class="veille-grid">
 
             <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Incidents</span></div>
-              <h4>Système de tickets avec priorisation</h4>
-              <p>Gestion des tickets sur la forge Forgejo de la DSFE avec labels de priorité (<code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">fix</code>, <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">update</code>, <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">priority</code>) classant les bugs selon leur gravité et impact sur le travail des agents RH.</p>
-              <div class="veille-source">
-                <span class="veille-source-label">Preuve</span>
-                <a href="#" class="lightbox-trigger" data-src="img/preuves/kanban.png" data-caption="Tickets priorisés — Forge DSFE-AgentGest">Voir le screenshot</a>
+              <div class="veille-card-meta">
+                <span class="veille-category">Incidents</span>
               </div>
-            </div>
-
-            <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Incidents</span></div>
-              <h4>Rapport de résolution d'incident</h4>
-              <p>Rédaction de rapports d'incident documentant la cause racine, les actions correctives appliquées et les mesures préventives mises en place suite aux anomalies détectées durant les phases de recette.</p>
+              <h4>Système de tickets avec priorisation</h4>
+              <p>
+                Gestion des tickets sur la forge Forgejo de la DSFE
+                avec labels de priorité
+                (<code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">fix</code>,
+                <code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">update</code>,
+                <code style="font-family:'Ubuntu Mono',monospace; font-size:0.82rem;">priority</code>)
+                classant les tâches selon leur gravité et leur impact
+                sur l'avancement du projet.
+              </p>
               <div class="veille-source">
                 <span class="veille-source-label">Preuve</span>
-                <a href="#" class="lightbox-trigger" data-src="img/preuves/rapport-incident.png" data-caption="Rapport d'incident — DSFE-AgentGest">Voir le screenshot</a>
+                <a
+                  href="#"
+                  class="lightbox-trigger"
+                  data-src="img/preuves/dsfe/kanban.png"
+                  data-caption="Tickets priorisés — Forge DSFE-AgentGest"
+                >Voir le screenshot</a>
               </div>
             </div>
 
@@ -397,22 +654,25 @@
           <div class="veille-grid">
 
             <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Mode projet</span></div>
-              <h4>Planification — Diagramme de Gantt</h4>
-              <p>Planification des deux sessions de stage avec un diagramme de Gantt et la méthode MPM : découpage en jalons (analyse, conception MCD/MLD, développement V1, recette, déploiement), identification du chemin critique, et gestion des dépendances entre tâches du binôme.</p>
-              <div class="veille-source">
-                <span class="veille-source-label">Preuve</span>
-                <a href="#" class="lightbox-trigger" data-src="img/preuves/gantt.png" data-caption="Diagramme de Gantt — DSFE-AgentGest">Voir le screenshot</a>
+              <div class="veille-card-meta">
+                <span class="veille-category">Mode projet</span>
               </div>
-            </div>
-
-            <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Mode projet</span></div>
-              <h4>Suivi en binôme — tableau Kanban</h4>
-              <p>Suivi collaboratif de l'avancement via un tableau Kanban sur la forge Forgejo, permettant à chaque membre du binôme de visualiser l'état des tâches, d'éviter les doublons de développement, et de signaler les blocages.</p>
+              <h4>Suivi en binôme — tableau Kanboard</h4>
+              <p>
+                Suivi collaboratif de l'avancement via un tableau Kanboard
+                sur la forge Forgejo, permettant à chaque membre du binôme
+                de visualiser l'état des tâches,
+                d'éviter les doublons de développement
+                et de signaler les blocages.
+              </p>
               <div class="veille-source">
                 <span class="veille-source-label">Preuve</span>
-                <a href="#" class="lightbox-trigger" data-src="img/preuves/kanban-forge.png" data-caption="Tableau Kanban binôme — DSFE-AgentGest">Voir le screenshot</a>
+                <a
+                  href="#"
+                  class="lightbox-trigger"
+                  data-src="img/preuves/dsfe/kanboard.png"
+                  data-caption="Tableau Kanboard binôme — DSFE-AgentGest"
+                >Voir le screenshot</a>
               </div>
             </div>
 
@@ -421,64 +681,31 @@
 
         <!-- MISE À DISPOSITION D'UN SERVICE -->
         <div class="skill-group">
-          <div class="skill-group-title">Mettre à disposition des utilisateurs un service informatique</div>
-          <div class="veille-grid">
-
-            <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Mise en service</span></div>
-              <h4>Tests d'acceptation</h4>
-              <p>Rédaction et exécution de scénarios de tests d'acceptation sur les fonctionnalités critiques (connexion, CRUD agents, gestion des relevés) avec Selenium IDE, en simulant les flux réels des gestionnaires RH de la DSFE.</p>
-              <div class="veille-source">
-                <span class="veille-source-label">Preuve</span>
-                <a href="#" class="lightbox-trigger" data-src="img/preuves/selenium.png" data-caption="Tests d'acceptation Selenium — DSFE-AgentGest">Voir le screenshot</a>
-              </div>
-            </div>
-
-            <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Mise en service</span></div>
-              <h4>Déploiement de services</h4>
-              <p>Automatisation du déploiement via Makefile et hooks Git sur le serveur de la DSFE. Initialisation de la base avec le script <code style="font-family:'Ubuntu Mono',monospace; color:#7ba8d4; font-size:0.82rem;">db_sql_1.185.sql</code> et packaging Maven en JAR exécutable.</p>
-              <div class="veille-source">
-                <span class="veille-source-label">Preuve</span>
-                <a href="#" class="lightbox-trigger" data-src="img/preuves/deploiement.png" data-caption="Déploiement Makefile &amp; Git hooks — DSFE-AgentGest">Voir le screenshot</a>
-              </div>
-            </div>
-
-            <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Mise en service</span></div>
-              <h4>Accompagnement des utilisateurs</h4>
-              <p>Rédaction de la documentation utilisateur destinée aux gestionnaires RH de la DSFE : guide de prise en main, description des fonctionnalités par rôle, prérequis techniques, et procédure d'installation pas-à-pas.</p>
-              <div class="veille-source">
-                <span class="veille-source-label">Preuve</span>
-                <a href="#" class="lightbox-trigger" data-src="img/preuves/documentation.png" data-caption="Documentation utilisateur — DSFE-AgentGest">Voir le screenshot</a>
-              </div>
-            </div>
-
+          <div class="skill-group-title">
+            Mettre à disposition des utilisateurs un service informatique
           </div>
-        </div>
-
-        <!-- DÉVELOPPEMENT PROFESSIONNEL -->
-        <div class="skill-group">
-          <div class="skill-group-title">Organiser son développement professionnel</div>
           <div class="veille-grid">
 
             <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Développement pro</span></div>
-              <h4>Veille technologique</h4>
-              <p>Suivi des nouvelles versions de Spring Boot 4 et JavaFX 21 via l'agrégateur RSS Atlas, permettant d'anticiper les migrations de dépendances et les changements d'API durant le stage.</p>
-              <div class="veille-source">
-                <span class="veille-source-label">Preuve</span>
-                <a href="#" class="lightbox-trigger" data-src="img/preuves/rss-atlas.png" data-caption="Veille technologique RSS — DSFE-AgentGest">Voir le screenshot</a>
+              <div class="veille-card-meta">
+                <span class="veille-category">Mise en service</span>
               </div>
-            </div>
-
-            <div class="veille-card">
-              <div class="veille-card-meta"><span class="veille-category" style="color:#7ba8d4; background:#111b25;">Développement pro</span></div>
-              <h4>Réseau professionnel</h4>
-              <p>Présence active sur LinkedIn, Xing et StackOverflow : publication de billets techniques liés au stage (JavaFX + Spring Boot, JPA), et interactions avec la communauté Java pour résoudre des problèmes rencontrés durant le développement.</p>
+              <h4>Accompagnement des utilisateurs</h4>
+              <p>
+                Rédaction de la documentation utilisateur destinée
+                aux gestionnaires RH de la DSFE :
+                guide de prise en main, description des fonctionnalités
+                par rôle, prérequis techniques
+                et procédure d'installation pas à pas.
+              </p>
               <div class="veille-source">
                 <span class="veille-source-label">Preuve</span>
-                <a href="#" class="lightbox-trigger" data-src="img/preuves/linkedin.png" data-caption="Réseau professionnel LinkedIn — Stage DSFE">Voir le screenshot</a>
+                <a
+                  href="#"
+                  class="lightbox-trigger"
+                  data-src="img/preuves/dsfe/documentation.png"
+                  data-caption="Documentation utilisateur — DSFE-AgentGest"
+                >Voir le screenshot</a>
               </div>
             </div>
 
@@ -490,8 +717,18 @@
   </section>
 
   <!-- LIGHTBOX -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de la preuve">
-    <button class="lightbox-close" id="lightbox-close" aria-label="Fermer">&times;</button>
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Aperçu de la preuve"
+  >
+    <button
+      class="lightbox-close"
+      id="lightbox-close"
+      aria-label="Fermer"
+    >&times;</button>
     <div class="lightbox-content">
       <img id="lightbox-img" src="" alt="">
       <p id="lightbox-caption" class="lightbox-caption"></p>
@@ -499,11 +736,21 @@
   </div>
 
   <!-- NAV BAS DE PAGE -->
-  <section class="section section-alt" style="padding: 48px 6%;">
+  <section class="section section-alt" style="padding:48px 6%;">
     <div class="container">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-        <a href="projet-agends.html" class="btn-ghost">← Projet précédent : Agends</a>
-        <a href="index.html#projets" class="btn-primary">Retour aux projets →</a>
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:16px;
+      ">
+        <a href="project-agends.html" class="btn-ghost">
+          Projet précédent : Agends
+        </a>
+        <a href="../index.html#projets" class="btn-primary">
+          Retour aux projets
+        </a>
       </div>
     </div>
   </section>

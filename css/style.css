@@ -682,6 +682,8 @@ section { padding: 120px 6%; }
 
 .project-card:hover::before { background: #8ec07c; }
 
+.project-card[data-href] { cursor: pointer; }
+
 .project-image {
   width: 100%;
   height: 200px;
