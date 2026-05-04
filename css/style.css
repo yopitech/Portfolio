@@ -1,5 +1,37 @@
 @import url("https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Ubuntu+Mono:wght@400;700&display=swap");
 
+/* ═══════════════════════════════════════
+   VARIABLES — pour dark/light
+═══════════════════════════════════════ */
+
+:root {
+  --bg:         #0d1117;
+  --bg-alt:     #161b22;
+  --bg-card:    #161b22;
+  --bg-hover:   #1a2716;
+  --border:     #30363d;
+  --text:       #c9d1d9;
+  --text-muted: #8b949e;
+  --accent:     #2ecc71;
+  --accent-dim: #8ec07c;
+  --tl-bg:      #0d1a0f;
+  --tl-border:  #1a3320;
+}
+
+body.light {
+  --bg:         #ffffff;
+  --bg-alt:     #f4f6f8;
+  --bg-card:    #f4f6f8;
+  --bg-hover:   #e8f5ee;
+  --border:     #d0d7de;
+  --text:       #1a1a2e;
+  --text-muted: #57606a;
+  --accent:     #1aaa57;
+  --accent-dim: #2da44e;
+  --tl-bg:      #eaf4ed;
+  --tl-border:  #c8e6d0;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -17,9 +49,10 @@ html {
 }
 
 body {
-  background: #0d1117;
-  color: #c9d1d9;
+  background: var(--bg);
+  color: var(--text);
   line-height: 1.6;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 /* ═══════════════════════════════════════
@@ -34,14 +67,14 @@ nav {
   align-items: center;
   justify-content: space-between;
   padding: 0 5%;
-  background: #0d1117;
+  background: var(--bg);
   border-bottom: 1px solid transparent;
   z-index: 100;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 nav.scrolled {
-  border-bottom: 1px solid #30363d;
-  background: rgba(13,17,23,0.95);
+  border-bottom: 1px solid var(--border);
 }
 
 .nav-logo {
@@ -49,7 +82,7 @@ nav.scrolled {
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: #c9d1d9;
+  color: var(--text);
 }
 
 .nav-links {
@@ -63,7 +96,7 @@ nav.scrolled {
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8b949e;
+  color: var(--text-muted);
   transition: color 0.2s ease;
   position: relative;
 }
@@ -73,12 +106,64 @@ nav.scrolled {
   position: absolute;
   bottom: -2px; left: 0;
   width: 0; height: 1px;
-  background: #2ecc71;
+  background: var(--accent);
   transition: width 0.25s ease;
 }
 
-.nav-links a:hover, .nav-links a.active { color: #c9d1d9; }
-.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a:hover,
+.nav-links a.active { color: var(--text); }
+
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+/* ── Groupe droite : toggle + burger ── */
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── Bouton dark/light ── */
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--bg-alt);
+  border: 1px solid var(--border) !important;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-dim) !important;
+  color: var(--accent);
+  background: var(--bg-hover);
+}
+
+/* Texte du bouton selon le mode */
+.theme-toggle::after {
+  content: "☀";
+  font-size: 1rem;
+}
+
+body.light .theme-toggle::after {
+  content: "☾";
+  font-size: 1rem;
+}
+
+/* ── Burger ── */
 
 .burger {
   display: none;
@@ -93,7 +178,7 @@ nav.scrolled {
 .burger span {
   display: block;
   width: 22px; height: 1.5px;
-  background: #c9d1d9;
+  background: var(--text);
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
@@ -104,8 +189,8 @@ nav.scrolled {
 .mobile-menu {
   position: fixed;
   top: 68px; left: 0; right: 0;
-  background: #161b22;
-  border-bottom: 1px solid #30363d;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
   padding: 24px 5% 32px;
   transform: translateY(-110%);
   opacity: 0;
@@ -122,18 +207,18 @@ nav.scrolled {
   font-size: 0.9rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #8b949e;
+  color: var(--text-muted);
   transition: color 0.2s ease;
 }
 
-.mobile-menu a:hover { color: #2ecc71; }
+.mobile-menu a:hover { color: var(--accent); }
 
 /* ═══════════════════════════════════════
    SECTIONS COMMUNES
 ═══════════════════════════════════════ */
 
 section { padding: 120px 6%; }
-.section-alt { background: #161b22; }
+.section-alt { background: var(--bg-alt); }
 
 .container { max-width: 1000px; margin: 0 auto; }
 
@@ -142,14 +227,14 @@ section { padding: 120px 6%; }
   align-items: baseline;
   gap: 20px;
   margin-bottom: 56px;
-  border-bottom: 1px solid #30363d;
+  border-bottom: 1px solid var(--border);
   padding-bottom: 20px;
 }
 
 .section-num {
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.72rem;
-  color: #8ec07c;
+  color: var(--accent-dim);
   letter-spacing: 0.08em;
 }
 
@@ -157,12 +242,12 @@ section { padding: 120px 6%; }
   font-size: clamp(2.2rem, 4vw, 3.2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #c9d1d9;
+  color: var(--text);
 }
 
 .section-intro {
   font-size: 1.05rem;
-  color: #8b949e;
+  color: var(--text-muted);
   margin-bottom: 48px;
   max-width: 520px;
 }
@@ -193,8 +278,8 @@ section { padding: 120px 6%; }
   width: 200px; height: 200px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid #30363d;
-  background: #161b22;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
 }
 
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -208,7 +293,7 @@ section { padding: 120px 6%; }
   font-family: "Ubuntu Mono", monospace;
   font-size: 2.5rem;
   font-weight: 700;
-  color: #8ec07c;
+  color: var(--accent-dim);
 }
 
 .hero-text { flex: 1; }
@@ -219,18 +304,28 @@ section { padding: 120px 6%; }
   line-height: 1.0;
   margin-bottom: 24px;
   letter-spacing: -0.02em;
-  color: #c9d1d9;
+  color: var(--text);
 }
 
 .hero h1 em {
   font-style: italic;
   font-weight: 300;
-  color: #2ecc71;
+  color: var(--accent);
+}
+
+/* Badge hero pour les pages projet */
+.hero-badge {
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-dim);
+  margin-bottom: 18px;
 }
 
 .hero-desc {
   font-size: 1.05rem;
-  color: #8b949e;
+  color: var(--text-muted);
   max-width: 440px;
   margin-bottom: 40px;
   line-height: 1.8;
@@ -241,35 +336,35 @@ section { padding: 120px 6%; }
 .btn-primary {
   display: inline-block;
   padding: 16px 36px;
-  background: #2ecc71;
-  color: #0d1117;
+  background: var(--accent);
+  color: var(--bg);
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  border: 1px solid #2ecc71;
+  border: 1px solid var(--accent) !important;
   transition: background 0.2s ease, color 0.2s ease;
   cursor: pointer;
 }
 
-.btn-primary:hover { background: transparent; color: #2ecc71; }
+.btn-primary:hover { background: transparent; color: var(--accent); }
 
 .btn-ghost {
   display: inline-block;
   padding: 16px 36px;
   background: transparent;
-  color: #c9d1d9;
+  color: var(--text);
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.9rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  border: 1px solid #30363d;
+  border: 1px solid var(--border) !important;
   transition: border-color 0.2s ease, color 0.2s ease;
   cursor: pointer;
 }
 
-.btn-ghost:hover { border-color: #2ecc71; color: #2ecc71; }
+.btn-ghost:hover { border-color: var(--accent) !important; color: var(--accent); }
 
 .hero-scroll {
   position: absolute;
@@ -284,13 +379,13 @@ section { padding: 120px 6%; }
   font-size: 0.65rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #8b949e;
+  color: var(--text-muted);
   writing-mode: vertical-rl;
 }
 
 .scroll-line {
   width: 1px; height: 60px;
-  background: linear-gradient(to bottom, #8ec07c, transparent);
+  background: linear-gradient(to bottom, var(--accent-dim), transparent);
 }
 
 /* ═══════════════════════════════════════
@@ -306,7 +401,7 @@ section { padding: 120px 6%; }
 
 .about-text p {
   font-size: 1.05rem;
-  color: #8b949e;
+  color: var(--text-muted);
   line-height: 1.9;
   margin-bottom: 16px;
 }
@@ -315,26 +410,26 @@ section { padding: 120px 6%; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1px;
-  background: #30363d;
-  border: 1px solid #30363d;
+  background: var(--border);
+  border: 1px solid var(--border);
 }
 
 .stat-card {
-  background: #161b22;
+  background: var(--bg-alt);
   padding: 32px 28px;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.section-alt .stat-card { background: #1a2716; }
+.section-alt .stat-card { background: var(--bg-hover); }
 
 .stat-num {
   font-family: "Ubuntu Mono", monospace;
   font-size: 2.8rem;
   font-weight: 700;
   line-height: 1;
-  color: #8ec07c;
+  color: var(--accent-dim);
 }
 
 .stat-label {
@@ -342,7 +437,7 @@ section { padding: 120px 6%; }
   font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #8b949e;
+  color: var(--text-muted);
 }
 
 /* ═══════════════════════════════════════
@@ -361,23 +456,23 @@ section { padding: 120px 6%; }
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8ec07c;
+  color: var(--accent-dim);
   margin-bottom: 10px;
 }
 
 .tl-content {
-  background: #0d1a0f;
-  border: 1px solid #1a3320;
+  background: var(--tl-bg);
+  border: 1px solid var(--tl-border);
   padding: 24px 28px;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.section-alt .tl-content { background: #0d1117; }
+.section-alt .tl-content { background: var(--bg); border-color: var(--border); }
 
 .timeline-item:hover .tl-content {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(142, 192, 124, 0.12);
-  border-color: #8ec07c;
+  border-color: var(--accent-dim);
 }
 
 .tl-content h4 {
@@ -385,13 +480,13 @@ section { padding: 120px 6%; }
   font-weight: 700;
   margin-bottom: 4px;
   letter-spacing: -0.01em;
-  color: #c9d1d9;
+  color: var(--text);
 }
 
 .tl-org {
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.78rem;
-  color: #8ec07c;
+  color: var(--accent-dim);
   letter-spacing: 0.04em;
   margin-bottom: 10px;
   display: block;
@@ -399,7 +494,7 @@ section { padding: 120px 6%; }
 
 .tl-content p:not(.tl-org) {
   font-size: 0.88rem;
-  color: #8b949e;
+  color: var(--text-muted);
   line-height: 1.7;
 }
 
@@ -414,7 +509,7 @@ section { padding: 120px 6%; }
   font-size: 0.68rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #8ec07c;
+  color: var(--accent-dim);
   margin-bottom: 20px;
   display: flex;
   align-items: center;
@@ -425,7 +520,7 @@ section { padding: 120px 6%; }
   content: "";
   flex: 1;
   height: 1px;
-  background: #30363d;
+  background: var(--border);
 }
 
 .skill-cards {
@@ -435,15 +530,15 @@ section { padding: 120px 6%; }
 }
 
 .skill-card {
-  background: #161b22;
-  border: 1px solid #30363d;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   padding: 20px 22px;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   cursor: default;
 }
 
 .skill-card:hover {
-  border-color: #8ec07c;
+  border-color: var(--accent-dim);
   transform: translateY(-2px);
   box-shadow: 0 4px 20px rgba(142, 192, 124, 0.12);
 }
@@ -459,22 +554,22 @@ section { padding: 120px 6%; }
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #c9d1d9;
+  color: var(--text);
   flex: 1;
 }
 
 .skill-card-pct {
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.75rem;
-  color: #8ec07c;
+  color: var(--accent-dim);
   font-weight: 700;
 }
 
-.skill-bar-track { height: 2px; background: #30363d; border-radius: 1px; }
+.skill-bar-track { height: 2px; background: var(--border); border-radius: 1px; }
 
 .skill-bar-fill {
   height: 100%; width: 0;
-  background: #8ec07c;
+  background: var(--accent-dim);
   border-radius: 1px;
   transition: width 1.1s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -482,15 +577,12 @@ section { padding: 120px 6%; }
 .skill-card-icon {
   font-size: 1.1rem;
   flex-shrink: 0;
-  color: #c9d1d9;
+  color: var(--text);
   opacity: 0.75;
-  transition: opacity 0.2s ease, color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
-.skill-card:hover .skill-card-icon {
-  opacity: 1;
-  color: #ffffff;
-}
+.skill-card:hover .skill-card-icon { opacity: 1; }
 
 /* ═══════════════════════════════════════
    LIGHTBOX
@@ -510,10 +602,7 @@ section { padding: 120px 6%; }
   padding: 24px;
 }
 
-.lightbox.open {
-  opacity: 1;
-  pointer-events: all;
-}
+.lightbox.open { opacity: 1; pointer-events: all; }
 
 .lightbox-content {
   position: relative;
@@ -529,7 +618,7 @@ section { padding: 120px 6%; }
   max-width: 100%;
   max-height: 80vh;
   object-fit: contain;
-  border: 1px solid #30363d;
+  border: 1px solid var(--border);
   display: block;
 }
 
@@ -543,15 +632,13 @@ section { padding: 120px 6%; }
 
 .lightbox-close {
   position: fixed;
-  top: 24px;
-  right: 32px;
+  top: 24px; right: 32px;
   background: none;
-  border: 1px solid #30363d;
+  border: 1px solid #30363d !important;
   color: #c9d1d9;
   font-size: 1.4rem;
   line-height: 1;
-  width: 40px;
-  height: 40px;
+  width: 40px; height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -561,8 +648,8 @@ section { padding: 120px 6%; }
 }
 
 .lightbox-close:hover {
-  border-color: #8ec07c;
-  color: #8ec07c;
+  border-color: var(--accent-dim) !important;
+  color: var(--accent-dim);
 }
 
 /* ═══════════════════════════════════════
@@ -576,14 +663,14 @@ section { padding: 120px 6%; }
 }
 
 .veille-card {
-  background: #161b22;
-  border: 1px solid #30363d;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   padding: 32px 28px;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .veille-card:hover {
-  border-color: #8ec07c;
+  border-color: var(--accent-dim);
   transform: translateY(-2px);
   box-shadow: 0 4px 20px rgba(142, 192, 124, 0.10);
 }
@@ -600,15 +687,15 @@ section { padding: 120px 6%; }
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8ec07c;
-  background: #1a2716;
+  color: var(--accent-dim);
+  background: var(--bg-hover);
   padding: 3px 10px;
 }
 
 .veille-date {
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.7rem;
-  color: #8b949e;
+  color: var(--text-muted);
 }
 
 .veille-card h4 {
@@ -616,30 +703,30 @@ section { padding: 120px 6%; }
   font-weight: 700;
   margin-bottom: 10px;
   line-height: 1.4;
-  color: #c9d1d9;
+  color: var(--text);
 }
 
 .veille-card p {
   font-size: 0.88rem;
-  color: #8b949e;
+  color: var(--text-muted);
   line-height: 1.75;
   margin-bottom: 18px;
 }
 
-.veille-source { display: flex; align-items: center; gap: 10px; }
+.veille-source { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 .veille-source-label {
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.65rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8b949e;
+  color: var(--text-muted);
 }
 
 .veille-source a {
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.75rem;
-  color: #8ec07c;
+  color: var(--accent-dim);
   transition: opacity 0.2s ease;
 }
 
@@ -656,8 +743,8 @@ section { padding: 120px 6%; }
 }
 
 .project-card {
-  background: #161b22;
-  border: 1px solid #30363d;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -680,21 +767,19 @@ section { padding: 120px 6%; }
   box-shadow: 0 12px 32px rgba(142, 192, 124, 0.15);
 }
 
-.project-card:hover::before { background: #8ec07c; }
+.project-card:hover::before { background: var(--accent-dim); }
 
 .project-card[data-href] { cursor: pointer; }
 
 .project-image {
-  width: 100%;
-  height: 200px;
+  width: 100%; height: 200px;
   overflow: hidden;
-  background: #1a2716;
+  background: var(--bg-hover);
   flex-shrink: 0;
 }
 
 .project-image img {
-  width: 100%;
-  height: 100%;
+  width: 100%; height: 100%;
   object-fit: cover;
   display: block;
   transition: transform 0.5s ease;
@@ -715,27 +800,24 @@ section { padding: 120px 6%; }
   font-size: 0.65rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8ec07c;
-  background: #1a2716;
+  color: var(--accent-dim);
+  background: var(--bg-hover);
   padding: 3px 10px;
   margin-bottom: 14px;
   width: fit-content;
 }
-
-.project-tag--stage { color: #7ba8d4; background: #111b25; }
-.project-card--stage { border-color: #1c2a38; }
 
 .project-card h4 {
   font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 4px;
   letter-spacing: -0.01em;
-  color: #c9d1d9;
+  color: var(--text);
 }
 
 .project-body > p {
   font-size: 0.88rem;
-  color: #8b949e;
+  color: var(--text-muted);
   line-height: 1.7;
   flex: 1;
   margin-bottom: 20px;
@@ -748,8 +830,8 @@ section { padding: 120px 6%; }
   font-size: 0.68rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #8b949e;
-  border: 1px solid #30363d;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
   padding: 2px 10px;
 }
 
@@ -764,32 +846,26 @@ section { padding: 120px 6%; }
   align-items: start;
 }
 
-.contact-left { width: 100%; }
-.contact-right { width: 100%; }
-
-.contact-grid {
-  border: 1px solid #30363d;
-  width: 100%;
-}
+.contact-grid { border: 1px solid var(--border); width: 100%; }
 
 .contact-row {
   display: flex;
   align-items: center;
   padding: 20px 28px;
-  border-bottom: 1px solid #30363d;
+  border-bottom: 1px solid var(--border);
   gap: 32px;
   transition: background 0.2s ease;
 }
 
 .contact-row:last-child { border-bottom: none; }
-.contact-row:hover { background: #1a2716; }
+.contact-row:hover { background: var(--bg-hover); }
 
 .contact-label {
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8b949e;
+  color: var(--text-muted);
   min-width: 90px;
   flex-shrink: 0;
 }
@@ -797,21 +873,13 @@ section { padding: 120px 6%; }
 .contact-value {
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.88rem;
-  color: #c9d1d9;
+  color: var(--text);
 }
 
-.contact-value a {
-  color: #8ec07c;
-  transition: opacity 0.2s ease;
-}
+.contact-value a { color: var(--accent-dim); transition: opacity 0.2s ease; }
 .contact-value a:hover { opacity: 0.7; }
 
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-}
+.contact-form { display: flex; flex-direction: column; gap: 16px; width: 100%; }
 
 .contact-form input,
 .contact-form textarea {
@@ -819,9 +887,9 @@ section { padding: 120px 6%; }
   padding: 16px 18px;
   font-size: 0.85rem;
   font-family: "Ubuntu Mono", monospace;
-  color: #c9d1d9;
-  background: #161b22;
-  border: 1px solid #30363d;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--border) !important;
   border-radius: 0;
   resize: vertical;
   transition: border-color 0.2s ease, background 0.2s ease;
@@ -829,12 +897,12 @@ section { padding: 120px 6%; }
 }
 
 .contact-form input::placeholder,
-.contact-form textarea::placeholder { color: #8b949e; }
+.contact-form textarea::placeholder { color: var(--text-muted); }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-  border-color: #8ec07c;
-  background: #1a2716;
+  border-color: var(--accent-dim) !important;
+  background: var(--bg-hover);
   outline: none;
 }
 
@@ -844,9 +912,9 @@ section { padding: 120px 6%; }
   font-size: 0.85rem;
   text-align: center;
   cursor: pointer;
-  border: 1px solid #8ec07c;
-  background: #8ec07c;
-  color: #0d1117;
+  border: 1px solid var(--accent-dim) !important;
+  background: var(--accent-dim);
+  color: var(--bg);
   font-family: "Ubuntu Mono", monospace;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -854,10 +922,7 @@ section { padding: 120px 6%; }
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.contact-form .btn-primary:hover {
-  background: transparent;
-  color: #8ec07c;
-}
+.contact-form .btn-primary:hover { background: transparent; color: var(--accent-dim); }
 
 /* ═══════════════════════════════════════
    FOOTER
@@ -865,13 +930,13 @@ section { padding: 120px 6%; }
 
 footer {
   padding: 32px 5%;
-  border-top: 1px solid #30363d;
-  background: #161b22;
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
   text-align: center;
   font-family: "Ubuntu Mono", monospace;
   font-size: 0.75rem;
   letter-spacing: 0.06em;
-  color: #8ec07c;
+  color: var(--accent-dim);
 }
 
 /* ═══════════════════════════════════════

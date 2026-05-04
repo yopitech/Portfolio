@@ -1,0 +1,77 @@
+/* ══════════════════════════════════════════════════════
+   Thème Tokyo Night Mauve — Agends
+   Dark  : #bb9af7 (mauve clair, lisible sur fond sombre)
+   Light : #6b3fa0 (mauve foncé, contraste WCAG AA sur fond blanc)
+══════════════════════════════════════════════════════ */
+
+/* ── Variables dark (défaut) ── */
+:root {
+  --tn-purple:      #bb9af7;
+  --tn-purple-dim:  #9d7cd8;
+  --tn-purple-bg:   #1a1526;
+  --tn-purple-card: #130f1e;
+  --tn-border-p:    #2a1f3d;
+}
+
+/* ── Variables light : mauve assombri pour le contraste ── */
+body.light {
+  --tn-purple:      #6b3fa0;   /* ratio ~7:1 sur blanc */
+  --tn-purple-dim:  #7c4dbb;
+  --tn-purple-bg:   #f0eaff;   /* fond badge très léger */
+  --tn-purple-card: #f7f3ff;   /* fond carte timeline clair */
+  --tn-border-p:    #d4bfff;   /* bordure mauve pâle */
+}
+
+/* ── Accents texte ── */
+.hero h1 em                       { color: var(--tn-purple) !important; }
+.section-num                      { color: var(--tn-purple) !important; }
+.tl-date                          { color: var(--tn-purple) !important; }
+.tl-org                           { color: var(--tn-purple) !important; }
+.stat-num                         { color: var(--tn-purple) !important; }
+.skill-card-pct                   { color: var(--tn-purple) !important; }
+.skill-group-title                { color: var(--tn-purple) !important; }
+.veille-source a                  { color: var(--tn-purple) !important; }
+.contact-value a                  { color: var(--tn-purple) !important; }
+code                              { color: var(--tn-purple) !important; }
+footer                            { color: var(--tn-purple) !important; }
+
+/* ── Skill bar ── */
+.skill-bar-fill                   { background: var(--tn-purple) !important; }
+
+/* ── Séparateur titre de groupe ── */
+.skill-group-title::after         { background: var(--tn-border-p) !important; }
+
+/* ── Tags / badges ── */
+.veille-category                  { color: var(--tn-purple) !important; background: var(--tn-purple-bg) !important; }
+.project-tag                      { color: var(--tn-purple) !important; background: var(--tn-purple-bg) !important; }
+
+/* ── Timeline ── */
+.tl-content                       { background: var(--tn-purple-card) !important; border-color: var(--tn-border-p) !important; }
+.timeline-item:hover .tl-content  { box-shadow: 0 6px 20px rgba(107,63,160,0.12) !important; border-color: var(--tn-purple) !important; }
+
+/* ── Stats (section-alt) ── */
+.section-alt .stat-card           { background: var(--tn-purple-bg) !important; }
+
+/* ── Hover cards ── */
+.veille-card:hover                { border-color: var(--tn-purple) !important; box-shadow: 0 4px 20px rgba(107,63,160,0.10) !important; }
+.skill-card:hover                 { border-color: var(--tn-purple) !important; box-shadow: 0 4px 20px rgba(107,63,160,0.12) !important; }
+
+/* ── Project card ── */
+.project-card:hover::before       { background: var(--tn-purple) !important; }
+
+/* ── Scroll indicator ── */
+.scroll-line                      { background: linear-gradient(to bottom, var(--tn-purple), transparent) !important; }
+
+/* ── Boutons ── */
+.btn-primary                      { background: var(--tn-purple) !important; border-color: var(--tn-purple) !important; color: #ffffff !important; }
+.btn-primary:hover                { background: transparent !important; color: var(--tn-purple) !important; }
+.btn-ghost:hover                  { border-color: var(--tn-purple) !important; color: var(--tn-purple) !important; }
+
+/* ── Nav underline ── */
+.nav-links a::after               { background: var(--tn-purple) !important; }
+
+/* ── Lightbox close ── */
+.lightbox-close:hover             { border-color: var(--tn-purple) !important; color: var(--tn-purple) !important; }
+
+/* ── Theme toggle ── */
+.theme-toggle:hover               { border-color: var(--tn-purple-dim) !important; color: var(--tn-purple-dim) !important; }

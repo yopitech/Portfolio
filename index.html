@@ -12,7 +12,7 @@
 </head>
 <body>
  
-  <!-- HEADER -->
+  <!-- HEADER index.html -->
   <header>
     <nav id="navbar">
       <a class="nav-logo" href="#accueil">MP</a>
@@ -20,22 +20,25 @@
         <li><a href="#apropos">À propos</a></li>
         <li><a href="#parcours">Parcours</a></li>
         <li><a href="#competences">Compétences</a></li>
-        <li><a href="#veille">Veille</a></li>
         <li><a href="#projets">Projets</a></li>
+        <li><a href="#veille">Veille</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button class="burger" id="burger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Basculer le thème"></button>
+        <button class="burger" id="burger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
     <div class="mobile-menu" id="mobile-menu">
       <ul>
-        <li><a href="#apropos" class="mobile-link">À propos</a></li>
-        <li><a href="#parcours" class="mobile-link">Parcours</a></li>
+        <li><a href="#apropos"     class="mobile-link">À propos</a></li>
+        <li><a href="#parcours"    class="mobile-link">Parcours</a></li>
         <li><a href="#competences" class="mobile-link">Compétences</a></li>
-        <li><a href="#veille" class="mobile-link">Veille</a></li>
-        <li><a href="#projets" class="mobile-link">Projets</a></li>
-        <li><a href="#contact" class="mobile-link">Contact</a></li>
+        <li><a href="#projets"     class="mobile-link">Projets</a></li>
+        <li><a href="#veille"      class="mobile-link">Veille</a></li>
+        <li><a href="#contact"     class="mobile-link">Contact</a></li>
       </ul>
     </div>
   </header>
@@ -423,9 +426,9 @@
           </div>
         </div>
  
-        <!-- DSFE-AgentGest — carte cliquable -->
+        <!-- DSFE-AgentGest -->
         <div
-          class="project-card project-card--stage"
+          class="project-card"
           data-href="page/project-agentgest.html"
           onclick="window.location.href=this.dataset.href"
           title="Voir le projet DSFE-AgentGest"
@@ -437,7 +440,7 @@
             >
           </div>
           <div class="project-body">
-            <div class="project-tag project-tag--stage">Stage</div>
+            <div class="project-tag">Stage</div>
             <h4>DSFE-AgentGest</h4>
             <p>
               Application desktop de gestion des relevés de carrière
@@ -473,17 +476,17 @@
         et actualité de la communauté.
       </p>
       <div class="veille-grid">
- 
+
         <div class="veille-card">
           <div class="veille-card-meta">
             <span class="veille-category">Actualité</span>
-            <span class="veille-date">28 Avr. 2026</span>
+            <span class="veille-date">28 Avril 2026</span>
           </div>
           <h4>Fedora Linux 44 est disponible</h4>
           <p>
-            Fedora Linux 44 est sorti le 29 avril 2026.
+            Fedora Linux 44 est sorti le 28 avril 2026.
             La version Workstation embarque GNOME 50, première version
-            à supprimer complètement X11 de GDM —
+            à finaliser la suppression de X11 dans GDM —
             l'environnement est désormais 100 % Wayland.
             La variante KDE passe à Plasma 6.6, avec un nouveau
             gestionnaire de connexion (Plasma Login Manager)
@@ -494,18 +497,72 @@
           </p>
           <div class="veille-source">
             <span class="veille-source-label">Source</span>
-            <a
-              href="https://fedoramagazine.org/announcing-fedora-linux-44/"
+            
+              <a href="https://fedoramagazine.org/announcing-fedora-linux-44/"
               target="_blank"
               rel="noopener"
             >fedoramagazine.org — Fedora Linux 44</a>
           </div>
         </div>
- 
+
         <div class="veille-card">
           <div class="veille-card-meta">
             <span class="veille-category">Technique</span>
-            <span class="veille-date">Avr. 2026</span>
+            <span class="veille-date">28 Avril 2026</span>
+          </div>
+          <h4>NTSYNC : le module noyau qui améliore le jeu sous Linux</h4>
+          <p>
+            Fedora 44 active le module noyau NTSYNC pour les paquets
+            qui en font la recommandation, notamment Wine et Steam.
+            Ce module améliore la compatibilité et les performances
+            lors de l'exécution d'applications Windows,
+            en particulier les jeux. Lorsqu'un paquet recommandant
+            wine-ntsync est installé, NTSYNC est configuré automatiquement
+            au prochain démarrage, sans intervention manuelle.
+            Un pas significatif pour la communauté du jeu vidéo sous Linux.
+          </p>
+          <div class="veille-source">
+            <span class="veille-source-label">Source</span>
+            
+              <a href="https://fedoramagazine.org/announcing-fedora-linux-44/"
+              target="_blank"
+              rel="noopener"
+            >fedoramagazine.org — Fedora Linux 44</a>
+          </div>
+        </div>
+
+        <div class="veille-card">
+          <div class="veille-card-meta">
+            <span class="veille-category">Actualité</span>
+            <span class="veille-date">28 Avril 2026</span>
+          </div>
+          <h4>GNOME 50 et KDE Plasma 6.6 : les deux desktops de Fedora 44</h4>
+          <p>
+            Fedora Workstation 44 embarque GNOME 50,
+            avec des améliorations en accessibilité, gestion des couleurs
+            et bureau à distance. Le taux de rafraîchissement variable
+            et le fractional scaling, longtemps en mode expérimental,
+            passent enfin en statut stable.
+            La variante KDE intègre Plasma 6.6 avec OCR dans Spectacle,
+            un clavier à l'écran (Plasma Keyboard),
+            un filtre niveaux de gris pour l'accessibilité visuelle,
+            et la prise en charge du capteur de lumière ambiante
+            pour le réglage automatique de la luminosité.
+          </p>
+          <div class="veille-source">
+            <span class="veille-source-label">Source</span>
+            
+              <a href="https://fedoramagazine.org/whats-new-in-fedora-kde-plasma-desktop-44/"
+              target="_blank"
+              rel="noopener"
+            >fedoramagazine.org — Fedora KDE Plasma Desktop 44</a>
+          </div>
+        </div>
+
+        <div class="veille-card">
+          <div class="veille-card-meta">
+            <span class="veille-category">Technique</span>
+            <span class="veille-date">10 Mars 2026</span>
           </div>
           <h4>Fedora 44 : premiers builds 100 % reproductibles</h4>
           <p>
@@ -521,41 +578,41 @@
           </p>
           <div class="veille-source">
             <span class="veille-source-label">Source</span>
-            <a
-              href="https://fedoramagazine.org/announcing-fedora-linux-44-beta/"
+            
+              <a href="https://fedoramagazine.org/announcing-fedora-linux-44-beta/"
               target="_blank"
               rel="noopener"
             >fedoramagazine.org — Fedora 44 Beta</a>
           </div>
         </div>
- 
+
         <div class="veille-card">
           <div class="veille-card-meta">
-            <span class="veille-category">Comparatif</span>
-            <span class="veille-date">2026</span>
+            <span class="veille-category">Technique</span>
+            <span class="veille-date">3 Février 2026</span>
           </div>
-          <h4>Fedora vs Ubuntu : innovation contre stabilité</h4>
+          <h4>DNF5 devient le backend de PackageKit dans Fedora 44</h4>
           <p>
-            Ubuntu mise sur la prévisibilité et l'accessibilité :
-            cycles LTS de 5 ans, App Center unifié,
-            large écosystème pour l'IA et le machine learning.
-            Fedora joue un rôle différent : c'est le terrain d'expérimentation
-            de Red Hat, où Wayland, PipeWire ou le système de fichiers Btrfs
-            ont été adoptés en premiers avant de se répandre partout.
-            En 2026, Fedora est souvent cité comme le meilleur compromis
-            pour les développeurs qui veulent des outils récents
-            sans la complexité d'une distribution rolling release.
+            Fedora 44 bascule PackageKit — la couche utilisée par GNOME Software
+            et Plasma Discover pour gérer les paquets graphiquement —
+            vers le nouveau moteur DNF5.
+            Jusqu'ici, les installations faites en ligne de commande (dnf)
+            et celles faites en interface graphique reposaient sur des bibliothèques différentes,
+            ce qui créait des incohérences dans l'historique des transactions.
+            Avec ce changement, CLI et GUI partagent le même moteur libdnf5 :
+            les mises à jour graphiques apparaissent désormais dans dnf history,
+            et les rollbacks sont possibles quel que soit l'outil utilisé.
           </p>
           <div class="veille-source">
             <span class="veille-source-label">Source</span>
-            <a
-              href="https://fedoramagazine.org/whats-new-fedora-workstation-44/"
+            
+              <a href="https://fedoraproject.org/wiki/Changes/PackageKit-DNF5"
               target="_blank"
               rel="noopener"
-            >fedoramagazine.org — Nouveautés Workstation 44</a>
+            >fedoraproject.org — Changes/PackageKit-DNF5</a>
           </div>
         </div>
- 
+
         <div class="veille-card">
           <div class="veille-card-meta">
             <span class="veille-category">Comparatif</span>
@@ -575,70 +632,49 @@
           </p>
           <div class="veille-source">
             <span class="veille-source-label">Source</span>
-            <a
-              href="https://wiki.archlinux.org/title/Arch_compared_to_other_distributions"
+            
+              <a href="https://wiki.archlinux.org/title/Arch_compared_to_other_distributions"
               target="_blank"
               rel="noopener"
             >wiki.archlinux.org — Comparaison des distributions</a>
           </div>
         </div>
- 
-        <div class="veille-card">
-          <div class="veille-card-meta">
-            <span class="veille-category">Technique</span>
-            <span class="veille-date">Avr. 2026</span>
-          </div>
-          <h4>NTSYNC : le module noyau qui améliore le jeu sous Linux</h4>
-          <p>
-            Fedora 44 active le module noyau NTSYNC pour les paquets
-            qui en font la recommandation, notamment Wine et Steam.
-            Ce module améliore la compatibilité et les performances
-            lors de l'exécution d'applications Windows,
-            en particulier les jeux. Lorsqu'un paquet recommandant
-            wine-ntsync est installé, NTSYNC est configuré automatiquement
-            au prochain démarrage, sans intervention manuelle.
-            Un pas significatif pour la communauté du jeu vidéo sous Linux.
-          </p>
-          <div class="veille-source">
-            <span class="veille-source-label">Source</span>
-            <a
-              href="https://fedoramagazine.org/announcing-fedora-linux-44/"
-              target="_blank"
-              rel="noopener"
-            >fedoramagazine.org — Fedora Linux 44</a>
-          </div>
-        </div>
- 
-        <div class="veille-card">
-          <div class="veille-card-meta">
-            <span class="veille-category">Actualité</span>
-            <span class="veille-date">Avr. 2026</span>
-          </div>
-          <h4>GNOME 50 et KDE Plasma 6.6 : les deux desktops de Fedora 44</h4>
-          <p>
-            Fedora Workstation 44 embarque GNOME 50,
-            avec des améliorations en accessibilité, gestion des couleurs
-            et bureau à distance. Le taux de rafraîchissement variable
-            et le fractional scaling, longtemps en mode expérimental,
-            passent enfin en statut stable.
-            La variante KDE intègre Plasma 6.6 avec OCR dans Spectacle,
-            un clavier à l'écran (Plasma Keyboard),
-            un filtre niveaux de gris pour l'accessibilité visuelle,
-            et la prise en charge du capteur de lumière ambiante
-            pour le réglage automatique de la luminosité.
-          </p>
-          <div class="veille-source">
-            <span class="veille-source-label">Source</span>
-            <a
-              href="https://fedoramagazine.org/whats-new-in-fedora-kde-plasma-desktop-44/"
-              target="_blank"
-              rel="noopener"
-            >fedoramagazine.org — Fedora KDE Plasma Desktop 44</a>
-          </div>
-        </div>
- 
+
       </div>
     </div>
+    
+    <div class="container">
+		<div class="veille-card">
+			<div class="veille-source">
+				<span class="veille-source-label">Source</span>
+					<a
+					href="#"
+					class="lightbox-trigger"
+					data-src="img/preuves/veille/newsflash.png"
+					data-caption="Image news flash"
+					>News Flash</a>
+			</div>
+		</div>
+	</div>
+	
+  <!-- LIGHTBOX -->
+  <div
+	id="lightbox"
+	class="lightbox"
+	role="dialog"
+	aria-modal="true"
+	aria-label="Aperçu de la preuve"
+  >
+	<button
+	  class="lightbox-close"
+	  id="lightbox-close"
+	  aria-label="Fermer"
+	>&times;</button>
+	<div class="lightbox-content">
+	  <img id="lightbox-img" src="" alt="">
+	  <p id="lightbox-caption" class="lightbox-caption"></p>
+	</div>
+  </div>
   </section>
 
 
@@ -663,6 +699,10 @@
             <div class="contact-row">
               <span class="contact-label">GitHub</span>
               <span class="contact-value"><a href="https://github.com/yopitech/" target="_blank" rel="noopener">github.com/yopitech</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value"><a href="https://linkedin.com/in/yopitech" target="_blank" rel="noopener">linkedin.com/in/yopitech</a></span>
             </div>
             <div class="contact-row">
               <span class="contact-label">Localisation</span>

@@ -1,0 +1,102 @@
+/* ══════════════════════════════════════════════════════
+   Thème Tokyo Night Bleu — DSFE-AgentGest
+   Remplace toutes les couleurs d'accent vertes par du bleu
+══════════════════════════════════════════════════════ */
+
+:root {
+  --tn-blue:      #7aa2f7;
+  --tn-blue-dim:  #7ba8d4;
+  --tn-blue-bg:   #111b25;
+  --tn-blue-card: #0d1a2a;
+  --tn-border:    #1c2a38;
+}
+
+/* ── Accents texte ── */
+.hero h1 em         { color: var(--tn-blue); }
+.section-num        { color: var(--tn-blue); }
+.tl-date            { color: var(--tn-blue); }
+.tl-org             { color: var(--tn-blue); }
+.stat-num           { color: var(--tn-blue); }
+.skill-card-pct     { color: var(--tn-blue); }
+.skill-group-title  { color: var(--tn-blue); }
+.veille-source a    { color: var(--tn-blue); }
+.contact-value a    { color: var(--tn-blue); }
+code                { color: var(--tn-blue); }
+footer              { color: var(--tn-blue); }
+
+/* ── Skill bar ── */
+.skill-bar-fill { background: var(--tn-blue); }
+
+/* ── Séparateur du titre de groupe ── */
+.skill-group-title::after { background: var(--tn-border); }
+
+/* ── Tags / badges ── */
+.veille-category         { color: var(--tn-blue); background: var(--tn-blue-bg); }
+.project-tag             { color: var(--tn-blue); background: var(--tn-blue-bg); }
+.project-tag--stage      { color: var(--tn-blue); background: var(--tn-blue-bg); }
+.project-card--stage     { border-color: var(--tn-border); }
+
+/* ── Timeline ── */
+.tl-content {
+  background:   var(--tn-blue-card);
+  border-color: var(--tn-border);
+}
+
+.timeline-item:hover .tl-content {
+  box-shadow:   0 6px 20px rgba(122, 162, 247, 0.12);
+  border-color: var(--tn-blue);
+}
+
+/* ── Stats (section-alt) ── */
+.section-alt .stat-card { background: var(--tn-blue-bg); }
+
+/* ── Hover cards ── */
+.veille-card:hover {
+  border-color: var(--tn-blue);
+  box-shadow:   0 4px 20px rgba(122, 162, 247, 0.10);
+}
+
+.skill-card:hover {
+  border-color: var(--tn-blue);
+  box-shadow:   0 4px 20px rgba(122, 162, 247, 0.12);
+}
+
+/* ── Ligne project-card ── */
+.project-card:hover::before { background: var(--tn-blue); }
+
+/* ── Scroll indicator ── */
+.scroll-line {
+  background: linear-gradient(to bottom, var(--tn-blue), transparent);
+}
+
+/* ── Boutons ── */
+.btn-primary {
+  background:   var(--tn-blue);
+  border-color: var(--tn-blue) !important;
+  color:        #0d1117;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color:      var(--tn-blue);
+}
+
+.btn-ghost:hover {
+  border-color: var(--tn-blue) !important;
+  color:        var(--tn-blue);
+}
+
+/* ── Nav underline ── */
+.nav-links a::after { background: var(--tn-blue); }
+
+/* ── Lightbox close ── */
+.lightbox-close:hover {
+  border-color: var(--tn-blue) !important;
+  color:        var(--tn-blue);
+}
+
+/* ── Theme toggle dans ce thème ── */
+.theme-toggle:hover {
+  border-color: var(--tn-blue-dim) !important;
+  color:        var(--tn-blue-dim);
+}

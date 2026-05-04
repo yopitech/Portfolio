@@ -5,41 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pitomai Manahau | Agends — Projet</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/agends-theme.css">
   <link rel="icon" type="image/png" href="../img/favicon.png"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <script src="../script/script.js" defer></script>
-  <script>
-    /* Lightbox — fonctionne même si script.js n'a pas encore initialisé */
-    document.addEventListener('DOMContentLoaded', function () {
-      var lightbox  = document.getElementById('lightbox');
-      var lbImg     = document.getElementById('lightbox-img');
-      var lbCaption = document.getElementById('lightbox-caption');
-      var lbClose   = document.getElementById('lightbox-close');
-
-      document.querySelectorAll('.lightbox-trigger').forEach(function (el) {
-        el.addEventListener('click', function (e) {
-          e.preventDefault();
-          lbImg.src         = el.dataset.src;
-          lbImg.alt         = el.dataset.caption || '';
-          lbCaption.textContent = el.dataset.caption || '';
-          lightbox.classList.add('open');
-        });
-      });
-
-      function closeLightbox() {
-        lightbox.classList.remove('open');
-        lbImg.src = '';
-      }
-
-      lbClose.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', function (e) {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeLightbox();
-      });
-    });
-  </script>
 </head>
 <body>
 
@@ -51,46 +20,35 @@
         <li><a href="../index.html#apropos">À propos</a></li>
         <li><a href="../index.html#parcours">Parcours</a></li>
         <li><a href="../index.html#competences">Compétences</a></li>
-        <li><a href="../index.html#veille">Veille</a></li>
         <li><a href="../index.html#projets" class="active">Projets</a></li>
+        <li><a href="../index.html#veille">Veille</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
-      <button class="burger" id="burger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Basculer le thème"></button>
+        <button class="burger" id="burger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
     <div class="mobile-menu" id="mobile-menu">
       <ul>
-        <li><a href="../index.html#apropos" class="mobile-link">À propos</a></li>
-        <li><a href="../index.html#parcours" class="mobile-link">Parcours</a></li>
+        <li><a href="../index.html#apropos"     class="mobile-link">À propos</a></li>
+        <li><a href="../index.html#parcours"    class="mobile-link">Parcours</a></li>
         <li><a href="../index.html#competences" class="mobile-link">Compétences</a></li>
-        <li><a href="../index.html#veille" class="mobile-link">Veille</a></li>
-        <li><a href="../index.html#projets" class="mobile-link">Projets</a></li>
-        <li><a href="../index.html#contact" class="mobile-link">Contact</a></li>
+        <li><a href="../index.html#projets"     class="mobile-link">Projets</a></li>
+        <li><a href="../index.html#veille"      class="mobile-link">Veille</a></li>
+        <li><a href="../index.html#contact"     class="mobile-link">Contact</a></li>
       </ul>
     </div>
   </header>
 
   <!-- HERO PROJET -->
-  <section
-    id="accueil"
-    class="hero"
-    style="min-height:52vh; padding-top:calc(68px + 48px);"
-  >
-    <div class="hero-inner" style="align-items:flex-start; gap:0;">
+  <section id="accueil" class="hero hero--project">
+    <div class="hero-inner hero-inner--project">
       <div class="hero-text">
-        <p style="
-          font-family:'Ubuntu Mono',monospace;
-          font-size:0.72rem;
-          letter-spacing:0.18em;
-          text-transform:uppercase;
-          color:#8ec07c;
-          margin-bottom:18px;
-        ">Projet personnel</p>
-        <h1 style="
-          font-size:clamp(3.5rem,7vw,6rem);
-          margin-bottom:20px;
-        ">Agends<br><em>Application web</em></h1>
+        <p class="hero-badge">Projet personnel</p>
+        <h1>Agends<br><em>Application web</em></h1>
         <p class="hero-desc">
           Application d'agenda personnel développée de ma propre initiative
           en PHP avec architecture MVC et framework maison.
@@ -112,14 +70,14 @@
       <div class="about-grid">
         <div class="about-text">
           <p>
-            <strong style="color:#c9d1d9;">Projet personnel — initiative propre.</strong><br>
+            <strong>Projet personnel — initiative propre.</strong><br>
             Agends est une application web d'agenda personnel développée
             de ma propre initiative. Il n'existe pas de structure ou d'équipe
             derrière ce projet ; la conception, le développement
             et le déploiement ont été entièrement réalisés seul.
           </p>
           <p>
-            <strong style="color:#8ec07c;">Besoins identifiés :</strong>
+            <strong>Besoins identifiés :</strong>
             disposer d'un outil simple et épuré pour organiser ses événements
             du quotidien, catégoriser ses activités, et accéder à son agenda
             depuis un navigateur web. L'objectif est d'avoir une application
@@ -150,7 +108,7 @@
     </div>
   </section>
 
-  <!-- 2. INTITULÉ DE LA RÉALISATION -->
+  <!-- 2. LA RÉALISATION -->
   <section class="section">
     <div class="container">
       <div class="section-header">
@@ -160,45 +118,29 @@
       <div class="about-grid">
         <div class="about-text">
           <p>
-            L'application personnelle nommée
-            <strong style="color:#c9d1d9;">« Agends »</strong>
+            L'application personnelle nommée <strong>« Agends »</strong>
             a été conçue pour répondre à mon propre besoin d'organisation
             du quotidien et du travail au travers d'un agenda web.
             Elle permet de gérer des événements personnels
             avec une interface épurée et moderne.
           </p>
           <p>
-            L'application repose sur un
-            <strong style="color:#8ec07c;">point d'entrée unique</strong>
-            (<code style="
-              font-family:'Ubuntu Mono',monospace;
-              color:#8ec07c;
-              font-size:0.85rem;
-            ">index.php</code>),
-            un routage déclaratif via un fichier YAML,
-            et un framework maison créé par
-            <strong style="color:#8ec07c;">Frank Endres</strong>
+            L'application repose sur un <strong>point d'entrée unique</strong>
+            (<code>index.php</code>), un routage déclaratif via un fichier YAML,
+            et un framework maison créé par <strong>Frank Endres</strong>
             (autoloader, ORM, Router).
             Les routes, les contrôleurs, les modèles et les vues
             sont strictement séparés selon l'architecture MVC.
           </p>
           <p>
             La sécurité a été traitée avec sérieux : mots de passe hachés
-            en <strong style="color:#8ec07c;">Argon2id</strong>,
+            en <strong>Argon2id</strong>,
             protection CSRF sur tous les formulaires,
             sessions HttpOnly / SameSite=Strict,
             et isolation complète des données entre utilisateurs.
           </p>
         </div>
         <div class="about-text">
-          <p style="
-            margin-bottom:12px;
-            color:#c9d1d9;
-            font-family:'Ubuntu Mono',monospace;
-            font-size:0.78rem;
-            letter-spacing:0.08em;
-            text-transform:uppercase;
-          ">Stack technique</p>
           <div class="skill-cards" style="grid-template-columns:1fr 1fr;">
             <div class="skill-card">
               <div class="skill-card-header">
@@ -230,7 +172,7 @@
     </div>
   </section>
 
-  <!-- 3. CONTEXTE -->
+  <!-- 3. CONTEXTE & CONTRAINTES -->
   <section class="section section-alt">
     <div class="container">
       <div class="section-header">
@@ -277,8 +219,7 @@
               Contrainte volontaire : ne pas utiliser de frameworks tiers
               (Laravel, Symfony) afin de comprendre en profondeur
               le fonctionnement d'un routeur, d'un ORM et d'un autoloader,
-              et de les implémenter manuellement dans le framework maison
-              créé par Frank Endres.
+              et de les implémenter via le framework maison de Frank Endres.
             </p>
           </div>
         </div>
@@ -322,11 +263,7 @@
               <p>
                 Création de compte (login, mot de passe, e-mail)
                 et connexion sécurisée.
-                Rôle <code style="
-                  font-family:'Ubuntu Mono',monospace;
-                  color:#8ec07c;
-                  font-size:0.82rem;
-                ">user</code> attribué par défaut à l'inscription.
+                Rôle <code>user</code> attribué par défaut à l'inscription.
               </p>
             </div>
 
@@ -380,8 +317,7 @@
               <h4>Catégories privées</h4>
               <p>
                 En V1, toutes les catégories sont partagées entre utilisateurs.
-                La V2 donnera à chaque utilisateur ses propres catégories
-                privées.
+                La V2 donnera à chaque utilisateur ses propres catégories privées.
               </p>
             </div>
 
@@ -413,11 +349,9 @@
       </div>
       <div class="skills-categories">
 
-        <!-- GÉRER LE PATRIMOINE INFORMATIQUE -->
+        <!-- PATRIMOINE INFORMATIQUE -->
         <div class="skill-group">
-          <div class="skill-group-title">
-            Gérer le patrimoine informatique
-          </div>
+          <div class="skill-group-title">Gérer le patrimoine informatique</div>
           <div class="veille-grid">
 
             <div class="veille-card">
@@ -434,18 +368,8 @@
               </p>
               <div class="veille-source">
                 <span class="veille-source-label">Preuve</span>
-                <a
-                  href="#"
-                  class="lightbox-trigger"
-                  data-src="img/preuves/agends/phpcs.png"
-                  data-caption="Audit PHP-CodeSniffer — Agends"
-                >Voir le screenshot</a>
-                <a
-                  href="#"
-                  class="lightbox-trigger"
-                  data-src="img/preuves/agends/phpcbf.png"
-                  data-caption="Correction automatique PHP-CBF — Agends"
-                >Voir le screenshot 2</a>
+                <a href="#" class="lightbox-trigger" data-src="../img/preuves/agends/phpcs.png" data-caption="Audit PHP-CodeSniffer — Agends">Voir le screenshot</a>
+                <a href="#" class="lightbox-trigger" data-src="../img/preuves/agends/phpcbf.png" data-caption="Correction automatique PHP-CBF — Agends">Voir le screenshot 2</a>
               </div>
             </div>
 
@@ -461,23 +385,16 @@
               </p>
               <div class="veille-source">
                 <span class="veille-source-label">Preuve</span>
-                <a
-                  href="#"
-                  class="lightbox-trigger"
-                  data-src="img/preuves/agends/sauvegarde.png"
-                  data-caption="Sauvegardes &amp; restauration — Agends"
-                >Voir le screenshot</a>
+                <a href="#" class="lightbox-trigger" data-src="../img/preuves/agends/sauvegardebdd.png" data-caption="Sauvegardes &amp; restauration — Agends">Voir le screenshot</a>
               </div>
             </div>
 
           </div>
         </div>
 
-        <!-- RÉPONDRE AUX INCIDENTS -->
+        <!-- INCIDENTS -->
         <div class="skill-group">
-          <div class="skill-group-title">
-            Répondre aux incidents et demandes d'assistance
-          </div>
+          <div class="skill-group-title">Répondre aux incidents et demandes d'assistance</div>
           <div class="veille-grid">
 
             <div class="veille-card">
@@ -488,52 +405,12 @@
               <p>
                 Gestion des tickets par gravité, impact et urgence
                 via les labels de la forge logicielle
-                (<code style="
-                  font-family:'Ubuntu Mono',monospace;
-                  color:#8ec07c;
-                  font-size:0.82rem;
-                ">fix</code>,
-                <code style="
-                  font-family:'Ubuntu Mono',monospace;
-                  color:#8ec07c;
-                  font-size:0.82rem;
-                ">update</code>,
-                <code style="
-                  font-family:'Ubuntu Mono',monospace;
-                  color:#8ec07c;
-                  font-size:0.82rem;
-                ">priority</code>)
+                (<code>fix</code>, <code>update</code>, <code>priority</code>)
                 appliqués sur le dépôt Agends.
               </p>
               <div class="veille-source">
                 <span class="veille-source-label">Preuve</span>
-                <a
-                  href="#"
-                  class="lightbox-trigger"
-                  data-src="img/preuves/agends/kanboard.png"
-                  data-caption="Tickets avec priorisation — Forge logicielle Agends"
-                >Voir le screenshot</a>
-              </div>
-            </div>
-
-            <div class="veille-card">
-              <div class="veille-card-meta">
-                <span class="veille-category">Incidents</span>
-              </div>
-              <h4>Rapport de résolution d'incident</h4>
-              <p>
-                Rédaction de rapports documentant la cause,
-                les actions correctives et la résolution d'un incident
-                rencontré lors du développement d'Agends.
-              </p>
-              <div class="veille-source">
-                <span class="veille-source-label">Preuve</span>
-                <a
-                  href="#"
-                  class="lightbox-trigger"
-                  data-src="img/preuves/rapport-incident.png"
-                  data-caption="Rapport de résolution d'incident — Agends"
-                >Voir le screenshot</a>
+                <a href="#" class="lightbox-trigger" data-src="../img/preuves/agends/kanboard.png" data-caption="Tickets avec priorisation — Forge logicielle Agends">Voir le screenshot</a>
               </div>
             </div>
 
@@ -542,9 +419,7 @@
 
         <!-- PRÉSENCE EN LIGNE -->
         <div class="skill-group">
-          <div class="skill-group-title">
-            Développer la présence en ligne de l'organisation
-          </div>
+          <div class="skill-group-title">Développer la présence en ligne de l'organisation</div>
           <div class="veille-grid">
 
             <div class="veille-card">
@@ -559,33 +434,7 @@
               </p>
               <div class="veille-source">
                 <span class="veille-source-label">Preuve</span>
-                <a
-                  href="#"
-                  class="lightbox-trigger"
-                  data-src="img/preuves/mentions-legales.png"
-                  data-caption="Mentions légales &amp; accessibilité RGAA — Agends"
-                >Voir le screenshot</a>
-              </div>
-            </div>
-
-            <div class="veille-card">
-              <div class="veille-card-meta">
-                <span class="veille-category">Présence en ligne</span>
-              </div>
-              <h4>Référencement SEO</h4>
-              <p>
-                Optimisation du positionnement dans les moteurs de recherche
-                (balises meta, structure sémantique HTML5, robots.txt)
-                et dans les LLM (llms.txt).
-              </p>
-              <div class="veille-source">
-                <span class="veille-source-label">Preuve</span>
-                <a
-                  href="#"
-                  class="lightbox-trigger"
-                  data-src="img/preuves/seo.png"
-                  data-caption="Référencement SEO — Agends"
-                >Voir le screenshot</a>
+                <a href="#" class="lightbox-trigger" data-src="../img/preuves/agends/mentions-legales.png" data-caption="Mentions légales &amp; accessibilité RGAA — Agends">Voir le screenshot</a>
               </div>
             </div>
 
@@ -609,23 +458,16 @@
               </p>
               <div class="veille-source">
                 <span class="veille-source-label">Preuve</span>
-                <a
-                  href="#"
-                  class="lightbox-trigger"
-                  data-src="img/preuves/agends/kanboard.png"
-                  data-caption="Tableau Kanboard — Forge logicielle Agends"
-                >Voir le screenshot</a>
+                <a href="#" class="lightbox-trigger" data-src="../img/preuves/agends/kanboard.png" data-caption="Tableau Kanboard — Forge logicielle Agends">Voir le screenshot</a>
               </div>
             </div>
 
           </div>
         </div>
 
-        <!-- MISE À DISPOSITION D'UN SERVICE -->
+        <!-- MISE EN SERVICE -->
         <div class="skill-group">
-          <div class="skill-group-title">
-            Mettre à disposition des utilisateurs un service informatique
-          </div>
+          <div class="skill-group-title">Mettre à disposition des utilisateurs un service informatique</div>
           <div class="veille-grid">
 
             <div class="veille-card">
@@ -636,28 +478,14 @@
               <p>
                 Automatisation du déploiement d'Agends
                 via Makefile et hooks Git sur le serveur Apache du lycée.
-                Les commandes
-                <code style="
-                  font-family:'Ubuntu Mono',monospace;
-                  color:#8ec07c;
-                  font-size:0.82rem;
-                ">make deploy</code>
-                et
-                <code style="
-                  font-family:'Ubuntu Mono',monospace;
-                  color:#8ec07c;
-                  font-size:0.82rem;
-                ">make db-init</code>
+                Les commandes <code>make deploy</code> et <code>make db-init</code>
                 simplifient le cycle de livraison.
               </p>
               <div class="veille-source">
                 <span class="veille-source-label">Preuve</span>
-                <a
-                  href="#"
-                  class="lightbox-trigger"
-                  data-src="img/preuves/deploiement.png"
-                  data-caption="Déploiement Makefile &amp; hooks Git — Agends"
-                >Voir le screenshot</a>
+                <a href="#" class="lightbox-trigger" data-src="../img/preuves/agends/makedeploy.png" data-caption="Déploiement Makefile — Agends">Voir le screenshot</a>
+                <a href="#" class="lightbox-trigger" data-src="../img/preuves/agends/makedbinit.png" data-caption="Déploiement Makefile — Agends">Voir le screenshot</a>
+                <a href="#" class="lightbox-trigger" data-src="../img/preuves/agends/makedbseed.png" data-caption="Déploiement Makefile — Agends">Voir le screenshot</a>
               </div>
             </div>
 
@@ -668,25 +496,14 @@
               <h4>Accompagnement des utilisateurs</h4>
               <p>
                 Rédaction de la documentation utilisateur d'Agends
-                dans le fichier
-                <strong style="color:#8ec07c;">README.md</strong> :
+                dans le fichier <strong>README.md</strong> :
                 guide d'installation, comptes de démonstration fournis
-                dans le jeu de données
-                <code style="
-                  font-family:'Ubuntu Mono',monospace;
-                  color:#8ec07c;
-                  font-size:0.82rem;
-                ">jeu.sql</code>,
+                dans le jeu de données <code>jeu.sql</code>,
                 et description des rôles.
               </p>
               <div class="veille-source">
                 <span class="veille-source-label">Preuve</span>
-                <a
-                  href="#"
-                  class="lightbox-trigger"
-                  data-src="img/preuves/agends/documentation.png"
-                  data-caption="Documentation utilisateur — Agends"
-                >Voir le screenshot</a>
+                <a href="#" class="lightbox-trigger" data-src="../img/preuves/agends/Readme.png" data-caption="Documentation utilisateur — Agends">Voir le screenshot</a>
               </div>
             </div>
 
@@ -698,18 +515,8 @@
   </section>
 
   <!-- LIGHTBOX -->
-  <div
-    id="lightbox"
-    class="lightbox"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Aperçu de la preuve"
-  >
-    <button
-      class="lightbox-close"
-      id="lightbox-close"
-      aria-label="Fermer"
-    >&times;</button>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de la preuve">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Fermer">&times;</button>
     <div class="lightbox-content">
       <img id="lightbox-img" src="" alt="">
       <p id="lightbox-caption" class="lightbox-caption"></p>
@@ -719,19 +526,9 @@
   <!-- NAV BAS DE PAGE -->
   <section class="section section-alt" style="padding:48px 6%;">
     <div class="container">
-      <div style="
-        display:flex;
-        justify-content:space-between;
-        align-items:center;
-        flex-wrap:wrap;
-        gap:16px;
-      ">
-        <a href="../index.html#projets" class="btn-ghost">
-          Retour aux projets
-        </a>
-        <a href="project-agentgest.html" class="btn-primary">
-          Projet suivant : DSFE-AgentGest
-        </a>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <a href="../index.html#projets" class="btn-ghost">Retour aux projets</a>
+        <a href="project-agentgest.html" class="btn-primary">Projet suivant : DSFE-AgentGest</a>
       </div>
     </div>
   </section>
