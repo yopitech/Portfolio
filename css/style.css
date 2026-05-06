@@ -440,6 +440,11 @@ section { padding: 120px 6%; }
   color: var(--text-muted);
 }
 
+.about-cv {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
 /* ═══════════════════════════════════════
    PARCOURS / TIMELINE
 ═══════════════════════════════════════ */
